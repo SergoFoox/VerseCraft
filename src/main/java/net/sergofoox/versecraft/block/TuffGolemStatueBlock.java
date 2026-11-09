@@ -137,7 +137,7 @@ public class TuffGolemStatueBlock extends HorizontalDirectionalBlock implements 
                 golem.startWakingUp();
                 level.addFreshEntity(golem);
 
-                level.playSound(null, pos, SoundEvents.TUFF_BREAK, SoundSource.BLOCKS, 1.0F, 1.0F);
+                level.playSound(null, pos, SoundEvents.TUFF.breakSound().get().value(), SoundSource.BLOCKS, 1.0F, 1.0F);
                 level.playSound(null, pos, SoundEvents.ITEM_PICKUP, SoundSource.PLAYERS, 0.5F, 1.0F);
                 return InteractionResult.SUCCESS;
             } else {
@@ -160,7 +160,7 @@ public class TuffGolemStatueBlock extends HorizontalDirectionalBlock implements 
                     golem.startWakingUp();
                     level.addFreshEntity(golem);
 
-                    level.playSound(null, pos, SoundEvents.TUFF_BREAK, SoundSource.BLOCKS, 1.0F, 1.0F);
+                    level.playSound(null, pos, SoundEvents.TUFF.breakSound().get().value(), SoundSource.BLOCKS, 1.0F, 1.0F);
                     return InteractionResult.SUCCESS;
                 }
             }

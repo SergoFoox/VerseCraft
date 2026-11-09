@@ -132,7 +132,7 @@ public class TuffGolem extends AbstractGolem {
             this.setYBodyRot(facing.toYRot());
         }
         if (!this.level().isClientSide()) {
-            this.level().playSound(null, this.blockPosition(), SoundEvents.TUFF_STEP, SoundSource.NEUTRAL, 1.0F, 0.8F);
+            this.level().playSound(null, this.blockPosition(), SoundEvents.TUFF.stepSound().get().value(), SoundSource.NEUTRAL, 1.0F, 0.8F);
         }
     }
 
@@ -149,7 +149,7 @@ public class TuffGolem extends AbstractGolem {
             this.setYBodyRot(facing.toYRot());
         }
         if (!this.level().isClientSide()) {
-            this.level().playSound(null, this.blockPosition(), SoundEvents.TUFF_STEP, SoundSource.NEUTRAL, 1.0F, 1.2F);
+            this.level().playSound(null, this.blockPosition(), SoundEvents.TUFF.stepSound().get().value(), SoundSource.NEUTRAL, 1.0F, 1.2F);
         }
     }
 
@@ -366,7 +366,7 @@ public class TuffGolem extends AbstractGolem {
                         be.setColor(this.getColor());
                     }
 
-                    this.level().playSound(null, home, SoundEvents.TUFF_PLACE, SoundSource.BLOCKS, 1.0F, 1.0F);
+                    this.level().playSound(null, home, SoundEvents.TUFF.placeSound().get().value(), SoundSource.BLOCKS, 1.0F, 1.0F);
                     this.discard();
                     return;
                 }
@@ -512,17 +512,17 @@ public class TuffGolem extends AbstractGolem {
 
     @Override
     protected SoundEvent getHurtSound(DamageSource damageSource) {
-        return SoundEvents.TUFF_HIT;
+        return SoundEvents.TUFF.hitSound().get().value();
     }
 
     @Override
     protected SoundEvent getDeathSound() {
-        return SoundEvents.TUFF_BREAK;
+        return SoundEvents.TUFF.breakSound().get().value();
     }
 
     @Override
     protected void playStepSound(BlockPos pos, BlockState state) {
-        this.playSound(SoundEvents.TUFF_STEP, 0.15F, 1.0F);
+        this.playSound(SoundEvents.TUFF.stepSound().get().value(), 0.15F, 1.0F);
     }
 
     @Override

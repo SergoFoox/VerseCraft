@@ -37,7 +37,7 @@ public abstract class ChunkGeneratorMixin {
         }
 
         StructureStart start = structureManager.getStructureWithPieceAt(pos, holder -> holder.is(BuiltinStructures.WOODLAND_MANSION));
-        if (start != null && start.isValid()) {
+        if (start != null) {
             List<Weighted<MobSpawnSettings.SpawnerData>> filtered = original.unwrap().stream()
                     .filter(entry -> !versecraft$isDisallowedMansionMonster(entry.value().type()))
                     .toList();

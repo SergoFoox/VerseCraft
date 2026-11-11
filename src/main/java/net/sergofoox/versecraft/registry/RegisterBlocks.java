@@ -325,64 +325,6 @@ public class RegisterBlocks {
             properties -> new TuffGolemStatueBlock(DyeColor.RED, properties.strength(1.5f, 6.0f).sound(BlockSoundSets.TUFF).noOcclusion().requiresCorrectToolForDrops())
     );
 
-    //Calcite
-
-    public static final Block CALCITE_STAIRS = register("calcite_stairs",
-            properties -> new StairBlock(Blocks.CALCITE.defaultBlockState(),
-                    properties.strength(0.75f,0.75f).sound(BlockSoundSets.CALCITE).requiresCorrectToolForDrops()));
-
-    public static final Block CALCITE_SLAB = register("calcite_slab",
-            properties -> new SlabBlock(properties.strength(0.75f,0.75f).sound(BlockSoundSets.CALCITE).requiresCorrectToolForDrops()));
-
-
-    public static final Block CALCITE_WALL = register("calcite_wall",
-            properties -> new WallBlock(properties.strength(0.75f,0.75f).sound(BlockSoundSets.CALCITE).requiresCorrectToolForDrops()));
-
-
-    public static final Block CHISELED_CALCITE = register("chiseled_calcite",
-            properties -> new Block(properties.strength(0.75f,0.75f)
-                    .sound(BlockSoundSets.CALCITE).requiresCorrectToolForDrops()));
-
-    //Polished Calcite
-
-    public static final Block POLISHED_CALCITE = register("polished_calcite",
-            properties -> new Block(properties.strength(0.75f,0.75f)
-                    .sound(BlockSoundSets.CALCITE).requiresCorrectToolForDrops()));
-
-    public static final Block POLISHED_CALCITE_STAIRS = register("polished_calcite_stairs",
-            properties -> new StairBlock(RegisterBlocks.POLISHED_CALCITE.defaultBlockState(),
-                    properties.strength(0.75f,0.75f).sound(BlockSoundSets.CALCITE).requiresCorrectToolForDrops()));
-
-    public static final Block POLISHED_CALCITE_SLAB = register("polished_calcite_slab",
-            properties -> new SlabBlock(properties.strength(0.75f,0.75f).sound(BlockSoundSets.CALCITE).requiresCorrectToolForDrops()));
-
-    public static final Block POLISHED_CALCITE_WALL = register("polished_calcite_wall",
-            properties -> new WallBlock(properties.strength(0.75f,0.75f).sound(BlockSoundSets.CALCITE).requiresCorrectToolForDrops()));
-
-    //Calcite Bricks
-
-    public static final Block CALCITE_BRICKS = register("calcite_bricks",
-            properties -> new Block(properties.strength(0.75f,0.75f)
-                    .sound(BlockSoundSets.CALCITE).requiresCorrectToolForDrops()));
-
-    public static final Block CRACKED_CALCITE_BRICKS = register("cracked_calcite_bricks",
-            properties -> new Block(properties.strength(0.75f,0.75f)
-                    .sound(BlockSoundSets.CALCITE).requiresCorrectToolForDrops()));
-
-    public static final Block CALCITE_BRICKS_STAIRS = register("calcite_bricks_stairs",
-            properties -> new StairBlock(RegisterBlocks.CALCITE_BRICKS.defaultBlockState(),
-                    properties.strength(0.75f,0.75f).sound(BlockSoundSets.CALCITE).requiresCorrectToolForDrops()));
-
-    public static final Block CALCITE_BRICKS_SLAB = register("calcite_bricks_slab",
-            properties -> new SlabBlock(properties.strength(0.75f,0.75f).sound(BlockSoundSets.CALCITE).requiresCorrectToolForDrops()));
-
-    public static final Block CALCITE_BRICKS_WALL = register("calcite_bricks_wall",
-            properties -> new WallBlock(properties.strength(0.75f,0.75f).sound(BlockSoundSets.CALCITE).requiresCorrectToolForDrops()));
-
-    public static final Block CHISELED_CALCITE_BRICKS = register("chiseled_calcite_bricks",
-            properties -> new Block(properties.strength(0.75f,0.75f)
-                    .sound(BlockSoundSets.CALCITE).requiresCorrectToolForDrops()));
-
     //Dripstone
 
     public static final Block DRIPSTONE_STAIRS = register("dripstone_stairs",

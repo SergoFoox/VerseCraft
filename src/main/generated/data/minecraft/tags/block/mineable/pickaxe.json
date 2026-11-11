@@ -55,20 +55,6 @@
     "versecraft:granite_bricks_stairs",
     "versecraft:granite_bricks_slab",
     "versecraft:granite_bricks_wall",
-    "versecraft:chiseled_granite_bricks",
-    "versecraft:calcite_stairs",
-    "versecraft:calcite_slab",
-    "versecraft:calcite_wall",
-    "versecraft:chiseled_calcite",
-    "versecraft:polished_calcite",
-    "versecraft:polished_calcite_stairs",
-    "versecraft:polished_calcite_slab",
-    "versecraft:polished_calcite_wall",
-    "versecraft:calcite_bricks",
-    "versecraft:cracked_calcite_bricks",
-    "versecraft:calcite_bricks_stairs",
-    "versecraft:calcite_bricks_slab",
-    "versecraft:calcite_bricks_wall",
-    "versecraft:chiseled_calcite_bricks"
+    "versecraft:chiseled_granite_bricks"
   ]
 }

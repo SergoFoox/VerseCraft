@@ -81,17 +81,6 @@ public class VerseBlocksLootTableProvider extends FabricBlockLootSubProvider {
         dropSelf(RegisterBlocks.RED_TUFF_GOLEM_STATUE);
         dropSelf(RegisterBlocks.BLACK_TUFF_GOLEM_STATUE);
 
-        //Calcite
-        dropSelf(RegisterBlocks.CALCITE_STAIRS);
-        dropSelf(RegisterBlocks.CALCITE_SLAB);
-        dropSelf(RegisterBlocks.CALCITE_WALL);
-        dropSelf(RegisterBlocks.CHISELED_CALCITE);
-        addBlocksDrops(RegisterBlocks.POLISHED_CALCITE, RegisterBlocks.POLISHED_CALCITE_STAIRS, RegisterBlocks.POLISHED_CALCITE_SLAB);
-        dropSelf(RegisterBlocks.POLISHED_CALCITE_WALL);
-        addBlocksDrops(RegisterBlocks.CALCITE_BRICKS, RegisterBlocks.CALCITE_BRICKS_STAIRS, RegisterBlocks.CALCITE_BRICKS_SLAB);
-        dropSelf(RegisterBlocks.CRACKED_CALCITE_BRICKS);
-        dropSelf(RegisterBlocks.CALCITE_BRICKS_WALL);
-        dropSelf(RegisterBlocks.CHISELED_CALCITE_BRICKS);
 
         //Dripstone
         dropSelf(RegisterBlocks.DRIPSTONE_STAIRS);

@@ -3,6 +3,7 @@ package net.sergofoox.versecraft.registry;
 import net.minecraft.core.Direction;
 import net.minecraft.core.Registry;
 import net.minecraft.core.component.DataComponents;
+import net.minecraft.core.dispenser.DispenseBehaviorIds;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.Identifier;
@@ -41,12 +42,16 @@ public class RegisterItems {
 
     public static final Item AZALEA_BOAT = registerItem(
             "azalea_boat",
-            properties -> new BoatItem(RegisterEntityTypes.AZALEA_BOAT, properties.stacksTo(1))
+            properties -> new BoatItem(properties.stacksTo(1)
+                    .spawns(RegisterEntityTypes.AZALEA_BOAT)
+                    .dispensed(DispenseBehaviorIds.BOAT))
     );
 
     public static final Item AZALEA_CHEST_BOAT = registerItem(
             "azalea_chest_boat",
-            properties -> new BoatItem(RegisterEntityTypes.AZALEA_CHEST_BOAT, properties.stacksTo(1))
+            properties -> new BoatItem(properties.stacksTo(1)
+                    .spawns(RegisterEntityTypes.AZALEA_CHEST_BOAT)
+                    .dispensed(DispenseBehaviorIds.BOAT))
     );
 
     public static final Item CHERRY = registerItem("cherry", properties -> new Item(properties
@@ -61,11 +66,15 @@ public class RegisterItems {
     );
 
     public static final Item MOOBLOOM_SPAWN_EGG = registerItem("moobloom_spawn_egg",
-            properties -> new SpawnEggItem(properties.spawnEgg(RegisterEntityTypes.MOOBLOOM))
+            properties -> new SpawnEggItem(properties
+                    .spawns(RegisterEntityTypes.MOOBLOOM)
+                    .dispensed(DispenseBehaviorIds.SPAWN_EGG))
     );
 
     public static final Item TUFF_GOLEM_SPAWN_EGG = registerItem("tuff_golem_spawn_egg",
-            properties -> new SpawnEggItem(properties.spawnEgg(RegisterEntityTypes.TUFF_GOLEM))
+            properties -> new SpawnEggItem(properties
+                    .spawns(RegisterEntityTypes.TUFF_GOLEM)
+                    .dispensed(DispenseBehaviorIds.SPAWN_EGG))
     );
 
     private static Item registerItem(String name, Function<Item.Properties, Item> function) {

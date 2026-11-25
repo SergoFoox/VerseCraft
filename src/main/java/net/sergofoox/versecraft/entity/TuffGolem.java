@@ -9,6 +9,7 @@ import net.minecraft.server.level.ServerLevel;
 import net.minecraft.sounds.SoundEvent;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
+import net.minecraft.util.Mth;
 import net.minecraft.world.Containers;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
@@ -21,6 +22,8 @@ import net.minecraft.world.entity.Mob;
 import net.minecraft.world.entity.ai.attributes.AttributeSupplier;
 import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.entity.ai.goal.RandomLookAroundGoal;
+import net.minecraft.world.entity.ai.navigation.GroundPathNavigation;
+import net.minecraft.world.entity.ai.navigation.PathNavigation;
 import net.minecraft.world.entity.animal.golem.AbstractGolem;
 import net.minecraft.world.entity.item.ItemEntity;
 import net.minecraft.world.entity.player.Player;
@@ -30,19 +33,30 @@ import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.HorizontalDirectionalBlock;
 import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.level.pathfinder.Node;
 import net.minecraft.world.level.pathfinder.Path;
+import net.minecraft.world.level.pathfinder.PathFinder;
+import net.minecraft.world.level.pathfinder.PathType;
+import net.minecraft.world.level.pathfinder.PathfindingContext;
+import net.minecraft.world.level.pathfinder.WalkNodeEvaluator;
 import net.minecraft.world.level.storage.ValueInput;
 import net.minecraft.world.level.storage.ValueOutput;
 import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec3;
+import net.minecraft.world.phys.shapes.VoxelShape;
+import net.sergofoox.versecraft.block.TuffGolemStatueBlock;
 import net.sergofoox.versecraft.block.entity.TuffGolemStatueBlockEntity;
 import net.sergofoox.versecraft.entity.ai.TuffGolemReturnHomeGoal;
 import net.sergofoox.versecraft.entity.ai.TuffGolemSearchItemGoal;
 import net.sergofoox.versecraft.entity.ai.TuffGolemWanderNearHomeGoal;
+import net.sergofoox.versecraft.entity.ai.TuffGolemYieldGoal;
 import net.sergofoox.versecraft.registry.RegisterBlocks;
 import org.jetbrains.annotations.Nullable;
 
+import java.util.Comparator;
+import java.util.HashMap;
 import java.util.List;
+import java.util.Map;
 
 public class TuffGolem extends AbstractGolem {
 
@@ -65,14 +79,30 @@ public class TuffGolem extends AbstractGolem {
     private int animTicks = 0;
     private int awakeTicks = 0;
     private boolean targetingItem = false;
+    private boolean yielding = false;
     @Nullable
     private ItemEntity targetedItem = null;
+    private final Map<Integer, Long> ignoredItems = new HashMap<>();
 
     @Nullable
     private BlockPos originPos = null;
 
     public TuffGolem(EntityType<? extends AbstractGolem> entityType, Level level) {
         super(entityType, level);
+        this.getNavigation().setCanFloat(true);
+        this.getNavigation().setRequiredPathLength(48.0F);
+        this.setPathfindingMalus(PathType.FIRE_IN_NEIGHBOR, 16.0F);
+        this.setPathfindingMalus(PathType.DAMAGING_IN_NEIGHBOR, 16.0F);
+        this.setPathfindingMalus(PathType.FIRE, -1.0F);
+        this.setPathfindingMalus(PathType.UNPASSABLE_RAIL, -1.0F);
+    }
+
+    @Override
+    protected PathNavigation createNavigation(Level level) {
+        TuffGolemPathNavigation navigation = new TuffGolemPathNavigation(this, level);
+        navigation.setCanFloat(true);
+        navigation.setCanOpenDoors(false);
+        return navigation;
     }
 
     @Override
@@ -87,6 +117,7 @@ public class TuffGolem extends AbstractGolem {
         return Mob.createMobAttributes()
                 .add(Attributes.MAX_HEALTH, 20.0D)
                 .add(Attributes.MOVEMENT_SPEED, 0.2D)
+                .add(Attributes.FOLLOW_RANGE, 24.0D)
                 .add(Attributes.KNOCKBACK_RESISTANCE, 0.5D)
                 .add(Attributes.STEP_HEIGHT, 1.0D)
                 .add(Attributes.FALL_DAMAGE_MULTIPLIER, 0.0D);
@@ -94,10 +125,11 @@ public class TuffGolem extends AbstractGolem {
 
     @Override
     protected void registerGoals() {
-        this.goalSelector.addGoal(1, new TuffGolemSearchItemGoal(this, 1.25D));
-        this.goalSelector.addGoal(2, new TuffGolemReturnHomeGoal(this, 1.0D));
-        this.goalSelector.addGoal(3, new TuffGolemWanderNearHomeGoal(this, 0.8D));
-        this.goalSelector.addGoal(4, new RandomLookAroundGoal(this));
+        this.goalSelector.addGoal(1, new TuffGolemSearchItemGoal(this, 1.0D));
+        this.goalSelector.addGoal(2, new TuffGolemYieldGoal(this, 0.9D));
+        this.goalSelector.addGoal(3, new TuffGolemReturnHomeGoal(this, 1.0D));
+        this.goalSelector.addGoal(4, new TuffGolemWanderNearHomeGoal(this, 0.8D));
+        this.goalSelector.addGoal(5, new RandomLookAroundGoal(this));
     }
 
     public DyeColor getColor() {
@@ -117,20 +149,23 @@ public class TuffGolem extends AbstractGolem {
         return this.entityData.get(DATA_ANIM_STATE) == STATE_SLEEP_START;
     }
 
+    public boolean isYielding() {
+        return this.yielding;
+    }
+
+    public void setYielding(boolean yielding) {
+        this.yielding = yielding;
+    }
+
+    public boolean isActivelyWalking() {
+        return !this.isBusyWithAnim() && (this.getNavigation().isInProgress() || this.getMoveControl().hasWanted());
+    }
+
     public void startGoingToSleep() {
         this.entityData.set(DATA_ANIM_STATE, STATE_SLEEP_START);
         this.animTicks = 40;
         this.getNavigation().stop();
         this.setDeltaMovement(Vec3.ZERO);
-        if (this.originPos != null) {
-            this.setPos(this.originPos.getX() + 0.5D, this.getY(), this.originPos.getZ() + 0.5D);
-        }
-        Direction facing = this.getOriginFacing();
-        if (facing != null) {
-            this.setYRot(facing.toYRot());
-            this.setYHeadRot(facing.toYRot());
-            this.setYBodyRot(facing.toYRot());
-        }
         if (!this.level().isClientSide()) {
             this.level().playSound(null, this.blockPosition(), SoundEvents.TUFF.stepSound().get().value(), SoundSource.NEUTRAL, 1.0F, 0.8F);
         }
@@ -177,6 +212,56 @@ public class TuffGolem extends AbstractGolem {
         return this.awakeTicks;
     }
 
+    public void ignoreItem(ItemEntity item, int ticks) {
+        if (item != null) {
+            this.ignoredItems.put(item.getId(), (long) this.tickCount + ticks);
+        }
+    }
+
+    public boolean isItemIgnored(@Nullable ItemEntity item) {
+        if (item == null || this.ignoredItems.isEmpty()) {
+            return false;
+        }
+        Long until = this.ignoredItems.get(item.getId());
+        if (until == null) {
+            return false;
+        }
+        if (this.tickCount >= until) {
+            this.ignoredItems.remove(item.getId());
+            return false;
+        }
+        return true;
+    }
+
+    public boolean isWithinPickupReach(@Nullable ItemEntity item) {
+        if (item == null || !item.isAlive() || item.isRemoved() || item.getItem().isEmpty()) {
+            return false;
+        }
+        return this.getBoundingBox().inflate(0.2D, 0.2D, 0.2D).intersects(item.getBoundingBox());
+    }
+
+    public boolean tryPickUpItemEntity(@Nullable ItemEntity item) {
+        if (!this.isAlive() || this.isDeadOrDying() || this.isBusyWithAnim() || !this.getMainHandItem().isEmpty()) {
+            return false;
+        }
+        if (!this.isWithinPickupReach(item)) {
+            return false;
+        }
+        ItemStack remaining = item.getItem().copy();
+        ItemStack singleItem = remaining.split(1);
+        if (singleItem.isEmpty()) {
+            return false;
+        }
+        this.setItemSlot(EquipmentSlot.MAINHAND, singleItem);
+        if (remaining.isEmpty()) {
+            item.discard();
+        } else {
+            item.setItem(remaining);
+        }
+        this.playSound(SoundEvents.ITEM_PICKUP, 0.5F, 1.0F);
+        return true;
+    }
+
     public boolean hasNearbyItemToCollect() {
         if (!this.isAlive() || this.isDeadOrDying() || !this.getMainHandItem().isEmpty()) {
             return false;
@@ -185,7 +270,7 @@ public class TuffGolem extends AbstractGolem {
         List<ItemEntity> items = this.level().getEntitiesOfClass(
                 ItemEntity.class,
                 box,
-                item -> item.isAlive() && !item.getItem().isEmpty()
+                item -> item.isAlive() && !item.isRemoved() && !item.getItem().isEmpty() && !this.isItemIgnored(item)
         );
         return !items.isEmpty();
     }
@@ -197,6 +282,34 @@ public class TuffGolem extends AbstractGolem {
         return !this.targetingItem && this.awakeTicks >= 600 && !this.hasNearbyItemToCollect();
     }
 
+    public boolean isDeeperGolem(@Nullable TuffGolem other) {
+        if (this.originPos == null || other == null || !other.isAlive() || other.isBusyWithAnim() || !other.wantsToSleep()) {
+            return false;
+        }
+        BlockPos otherHome = other.getOriginPos();
+        if (otherHome == null || otherHome.equals(this.originPos)) {
+            return false;
+        }
+        double otherDistToHomeSq = other.distanceToSqr(Vec3.atBottomCenterOf(otherHome));
+        if (otherDistToHomeSq <= 0.36D) {
+            return false;
+        }
+        Path path = other.getNavigation().getPath();
+        if (path == null) {
+            return false;
+        }
+        for (int i = path.getNextNodeIndex(); i < path.getNodeCount(); i++) {
+            BlockPos nodePos = path.getNode(i).asBlockPos();
+            if (nodePos.distSqr(this.originPos) <= 2.25D) {
+                double myDistToOtherHomeSq = this.distanceToSqr(Vec3.atBottomCenterOf(otherHome));
+                if (otherDistToHomeSq > myDistToOtherHomeSq) {
+                    return true;
+                }
+            }
+        }
+        return false;
+    }
+
     public boolean shouldYieldToDeeperGolem() {
         if (this.originPos == null) {
             return false;
@@ -206,45 +319,9 @@ public class TuffGolem extends AbstractGolem {
         List<TuffGolem> others = this.level().getEntitiesOfClass(
                 TuffGolem.class,
                 searchBox,
-                other -> other != this
-                        && other.isAlive()
-                        && !other.isBusyWithAnim()
-                        && other.wantsToSleep()
-                        && other.getOriginPos() != null
-                        && !other.getOriginPos().equals(this.originPos)
+                other -> other != this && this.isDeeperGolem(other)
         );
-
-        if (others.isEmpty()) {
-            return false;
-        }
-
-        for (TuffGolem other : others) {
-            BlockPos otherHome = other.getOriginPos();
-            if (otherHome == null) {
-                continue;
-            }
-
-            double otherDistToHomeSq = other.distanceToSqr(Vec3.atBottomCenterOf(otherHome));
-            if (otherDistToHomeSq <= 0.36D) {
-                continue;
-            }
-
-            Path path = other.getNavigation().getPath();
-            if (path == null) {
-                continue;
-            }
-
-            for (int i = path.getNextNodeIndex(); i < path.getNodeCount(); i++) {
-                BlockPos nodePos = path.getNode(i).asBlockPos();
-                if (nodePos.distSqr(this.originPos) <= 2.25D) {
-                    double myDistToOtherHomeSq = this.distanceToSqr(Vec3.atBottomCenterOf(otherHome));
-                    if (otherDistToHomeSq > myDistToOtherHomeSq) {
-                        return true;
-                    }
-                }
-            }
-        }
-        return false;
+        return !others.isEmpty();
     }
 
     public boolean isHomeBlockedByOtherGolem() {
@@ -268,17 +345,35 @@ public class TuffGolem extends AbstractGolem {
         return super.hurtServer(level, source, amount);
     }
 
+    private void rotateSmoothlyTowardOriginFacing(float maxStepDegrees) {
+        Direction facing = this.getOriginFacing();
+        if (facing == null) {
+            return;
+        }
+        float targetYaw = facing.toYRot();
+        float nextYaw = Mth.approachDegrees(this.getYRot(), targetYaw, maxStepDegrees);
+        float nextHeadYaw = Mth.approachDegrees(this.getYHeadRot(), targetYaw, maxStepDegrees);
+        float nextBodyYaw = Mth.approachDegrees(this.yBodyRot, targetYaw, maxStepDegrees);
+        this.setYRot(nextYaw);
+        this.setYHeadRot(nextHeadYaw);
+        this.setYBodyRot(nextBodyYaw);
+    }
+
     @Override
     public void aiStep() {
         super.aiStep();
         if (this.isBusyWithAnim()) {
             this.getNavigation().stop();
             this.setDeltaMovement(Vec3.ZERO);
-            Direction facing = this.getOriginFacing();
-            if (facing != null) {
-                this.setYRot(facing.toYRot());
-                this.setYHeadRot(facing.toYRot());
-                this.setYBodyRot(facing.toYRot());
+            if (this.isSleepingAnim()) {
+                this.rotateSmoothlyTowardOriginFacing(20.0F);
+            } else {
+                Direction facing = this.getOriginFacing();
+                if (facing != null) {
+                    this.setYRot(facing.toYRot());
+                    this.setYHeadRot(facing.toYRot());
+                    this.setYBodyRot(facing.toYRot());
+                }
             }
         }
     }
@@ -286,6 +381,27 @@ public class TuffGolem extends AbstractGolem {
     @Override
     public void push(Entity entity) {
         if (this.isBusyWithAnim() || (entity instanceof TuffGolem other && other.isBusyWithAnim())) {
+            return;
+        }
+        if (entity instanceof TuffGolem other && (this.isActivelyWalking() || other.isActivelyWalking())) {
+            if (this.isPassengerOfSameVehicle(entity) || this.noPhysics || entity.noPhysics) {
+                return;
+            }
+            double dx = other.getX() - this.getX();
+            double dz = other.getZ() - this.getZ();
+            double dist = Math.hypot(dx, dz);
+            if (dist < 0.01D) {
+                double dir = this.getId() < other.getId() ? 1.0D : -1.0D;
+                this.push(-dir * 0.015D, 0.0D, 0.0D);
+                other.push(dir * 0.015D, 0.0D, 0.0D);
+                return;
+            }
+            double nx = dx / dist;
+            double nz = dz / dist;
+            double sep = 0.008D;
+            double lat = 0.015D;
+            this.push(-nx * sep - nz * lat, 0.0D, -nz * sep + nx * lat);
+            other.push(nx * sep + nz * lat, 0.0D, nz * sep - nx * lat);
             return;
         }
         super.push(entity);
@@ -327,7 +443,11 @@ public class TuffGolem extends AbstractGolem {
             } else {
                 this.sleepStartAnimationState.stop();
                 this.sleepOverAnimationState.stop();
-                this.idleAnimationState.startIfStopped(this.tickCount);
+                if (this.walkAnimation.speed() > 0.02F) {
+                    this.idleAnimationState.stop();
+                } else {
+                    this.idleAnimationState.startIfStopped(this.tickCount);
+                }
             }
         } else {
             if (this.originPos == null) {
@@ -340,11 +460,7 @@ public class TuffGolem extends AbstractGolem {
             if (state == STATE_SLEEP_START) {
                 this.setDeltaMovement(0.0D, this.getDeltaMovement().y, 0.0D);
                 Direction facing = this.getOriginFacing();
-                if (facing != null) {
-                    this.setYRot(facing.toYRot());
-                    this.setYHeadRot(facing.toYRot());
-                    this.setYBodyRot(facing.toYRot());
-                }
+                this.rotateSmoothlyTowardOriginFacing(20.0F);
                 this.animTicks--;
                 if (this.animTicks <= 0) {
                     BlockPos home = this.originPos != null ? this.originPos : this.blockPosition();
@@ -383,6 +499,10 @@ public class TuffGolem extends AbstractGolem {
                     this.entityData.set(DATA_ANIM_STATE, STATE_IDLE);
                 }
             } else {
+                if (this.tickCount % 100 == 0 && !this.ignoredItems.isEmpty()) {
+                    this.ignoredItems.entrySet().removeIf(entry -> this.tickCount >= entry.getValue());
+                }
+
                 if (this.targetingItem) {
                     this.awakeTicks = 0;
                 } else {
@@ -390,19 +510,16 @@ public class TuffGolem extends AbstractGolem {
                 }
 
                 if (this.getMainHandItem().isEmpty()) {
-                    List<ItemEntity> nearby = this.level().getEntitiesOfClass(
-                            ItemEntity.class,
-                            this.getBoundingBox().inflate(1.0D, 0.5D, 1.0D),
-                            item -> item.isAlive() && !item.getItem().isEmpty()
-                    );
-                    if (!nearby.isEmpty()) {
-                        ItemEntity item = nearby.get(0);
-                        ItemStack singleItem = item.getItem().split(1);
-                        this.setItemSlot(EquipmentSlot.MAINHAND, singleItem);
-                        if (item.getItem().isEmpty()) {
-                            item.discard();
+                    if (!this.tryPickUpItemEntity(this.targetedItem)) {
+                        List<ItemEntity> nearby = this.level().getEntitiesOfClass(
+                                ItemEntity.class,
+                                this.getBoundingBox().inflate(0.2D, 0.2D, 0.2D),
+                                item -> item.isAlive() && !item.isRemoved() && !item.getItem().isEmpty()
+                        );
+                        if (!nearby.isEmpty()) {
+                            nearby.sort(Comparator.comparingDouble(this::distanceToSqr));
+                            this.tryPickUpItemEntity(nearby.get(0));
                         }
-                        this.playSound(SoundEvents.ITEM_PICKUP, 0.5F, 1.0F);
                     }
                 }
             }
@@ -565,5 +682,119 @@ public class TuffGolem extends AbstractGolem {
         this.animTicks = input.getIntOr("anim_ticks", 0);
         this.awakeTicks = input.getIntOr("awake_ticks", 0);
         this.setColor(DyeColor.byName(input.getStringOr("color", "red"), DyeColor.RED));
+    }
+
+    public static boolean isWalkableSpot(Level level, BlockPos pos) {
+        BlockState state = level.getBlockState(pos);
+        BlockState above = level.getBlockState(pos.above());
+        BlockState below = level.getBlockState(pos.below());
+        if (!state.getCollisionShape(level, pos).isEmpty() || !state.getFluidState().isEmpty()) {
+            return false;
+        }
+        if (!above.getCollisionShape(level, pos.above()).isEmpty()) {
+            return false;
+        }
+        if (below.isAir() || below.getBlock() instanceof TuffGolemStatueBlock) {
+            return false;
+        }
+        VoxelShape belowShape = below.getCollisionShape(level, pos.below());
+        return !belowShape.isEmpty() && belowShape.max(Direction.Axis.Y) >= 0.45D;
+    }
+
+    public boolean hasDirectClearanceTo(double targetX, double targetY, double targetZ) {
+        double dx = targetX - this.getX();
+        double dz = targetZ - this.getZ();
+        double dy = targetY - this.getY();
+        if (Math.abs(dy) > 0.75D) {
+            return false;
+        }
+        double liftY = dy > 0.05D ? Math.min(0.55D, dy + 0.05D) : 0.05D;
+        AABB box = this.getBoundingBox();
+        if (!this.level().noCollision(this, box.move(dx * 0.35D, liftY * 0.35D, dz * 0.35D))) {
+            return false;
+        }
+        if (!this.level().noCollision(this, box.move(dx * 0.7D, liftY * 0.7D, dz * 0.7D))) {
+            return false;
+        }
+        if (!this.level().noCollision(this, box.move(dx, liftY, dz))) {
+            return false;
+        }
+        return !this.level().noCollision(this, box.move(dx, Math.min(-0.8D, dy - 0.8D), dz));
+    }
+
+    private static class TuffGolemPathNavigation extends GroundPathNavigation {
+
+        private final TuffGolem golem;
+        private int collisionStuckTicks = 0;
+        private int lastFastRecomputeTick = -100;
+
+        TuffGolemPathNavigation(TuffGolem golem, Level level) {
+            super(golem, level);
+            this.golem = golem;
+        }
+
+        @Override
+        protected PathFinder createPathFinder(int maxVisitedNodes) {
+            this.nodeEvaluator = new TuffGolemNodeEvaluator();
+            return new PathFinder(this.nodeEvaluator, maxVisitedNodes);
+        }
+
+        @Override
+        public boolean canCutCorner(PathType pathType) {
+            return false;
+        }
+
+        @Override
+        public void stop() {
+            this.collisionStuckTicks = 0;
+            super.stop();
+        }
+
+        @Override
+        protected void doStuckDetection(Vec3 position) {
+            super.doStuckDetection(position);
+            if (this.isDone() || this.golem.isYielding() || this.golem.isBusyWithAnim()) {
+                this.collisionStuckTicks = 0;
+                return;
+            }
+            if (this.mob.horizontalCollision) {
+                this.collisionStuckTicks++;
+            } else {
+                this.collisionStuckTicks = Math.max(0, this.collisionStuckTicks - 1);
+            }
+            if (this.collisionStuckTicks >= 10 && (this.tick - this.lastFastRecomputeTick) >= 15) {
+                this.collisionStuckTicks = 0;
+                this.lastFastRecomputeTick = this.tick;
+                this.recomputePath();
+            }
+        }
+    }
+
+    private static class TuffGolemNodeEvaluator extends WalkNodeEvaluator {
+
+        @Override
+        public PathType getPathType(PathfindingContext context, int x, int y, int z) {
+            BlockPos belowPos = new BlockPos(x, y - 1, z);
+            if (context.getBlockState(belowPos).getBlock() instanceof TuffGolemStatueBlock) {
+                return PathType.BLOCKED;
+            }
+            return super.getPathType(context, x, y, z);
+        }
+
+        @Override
+        protected boolean isDiagonalValid(Node root, @Nullable Node sideA, @Nullable Node sideB) {
+            if (!super.isDiagonalValid(root, sideA, sideB) || sideA == null || sideB == null) {
+                return false;
+            }
+            if (sideA.y != root.y || sideB.y != root.y || sideA.costMalus != 0.0F || sideB.costMalus != 0.0F) {
+                return false;
+            }
+            if (sideA.type != PathType.WALKABLE || sideB.type != PathType.WALKABLE) {
+                return false;
+            }
+            double rootFloor = this.getFloorLevel(root.asBlockPos());
+            return Math.abs(this.getFloorLevel(sideA.asBlockPos()) - rootFloor) <= 0.1D
+                    && Math.abs(this.getFloorLevel(sideB.asBlockPos()) - rootFloor) <= 0.1D;
+        }
     }
 }

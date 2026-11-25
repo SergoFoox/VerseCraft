@@ -35,15 +35,20 @@ import org.jetbrains.annotations.Nullable;
 public class TuffGolemStatueBlock extends HorizontalDirectionalBlock implements EntityBlock {
 
     private static final VoxelShape BASE_SHAPE = Shapes.or(
-            Block.box(3.0, 4.0, 3.0, 13.0, 16.0, 13.0),
             Block.box(3.5, 0.0, 6.0, 12.5, 4.0, 10.0),
-            Block.box(3.0, 3.0, 0.0, 13.0, 9.0, 3.0),
+            Block.box(3.0, 3.0, 3.0, 13.0, 20.0, 13.0),
+            Block.box(3.0, 3.0, -5.0, 13.0, 9.0, 3.0),
             Block.box(7.0, 11.0, 1.0, 9.0, 15.0, 3.0),
-            Block.box(0.0, 3.0, 3.0, 3.0, 14.0, 10.0),
-            Block.box(13.0, 3.0, 3.0, 16.0, 14.0, 10.0)
+            Block.box(-1.0, 5.0, 0.0, 3.0, 11.0, 6.0),
+            Block.box(-1.0, 8.0, 3.0, 3.0, 15.0, 10.0),
+            Block.box(13.0, 5.0, 1.0, 17.0, 11.0, 7.0),
+            Block.box(13.0, 8.0, 4.0, 17.0, 15.0, 11.0)
     );
     private static final Map<Direction, VoxelShape> SHAPES = Shapes.rotateHorizontal(BASE_SHAPE);
-    private static final VoxelShape COLLISION_SHAPE = Block.box(1.0, 0.0, 1.0, 15.0, 15.0, 15.0);
+    private static final VoxelShape COLLISION_SHAPE = Shapes.or(
+            Block.box(1.0, 0.0, 1.0, 15.0, 15.0, 15.0),
+            Block.box(3.0, 15.0, 3.0, 13.0, 20.0, 13.0)
+    );
 
     private final DyeColor color;
 

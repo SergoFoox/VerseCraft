@@ -500,7 +500,7 @@ public class RegisterBlocks {
     //Plants
 
     public static final Block BLUE_ROSE = register("blue_rose",
-            properties -> new FlowerBlock(MobEffects.SATURATION, 0.0F, properties),
+            properties -> new FlowerBlock(MobEffects.RESISTANCE, 4.0F, properties),
             BlockBehaviour.Properties.of()
                     .mapColor(MapColor.PLANT)
                     .noCollision()
@@ -525,7 +525,7 @@ public class RegisterBlocks {
     );
 
     public static final Block ICEFLOWER = register("iceflower",
-            properties -> new FlowerBlock(MobEffects.SATURATION, 0.0F, properties),
+            properties -> new FlowerBlock(MobEffects.FREEZING, 9.0F, properties),
             BlockBehaviour.Properties.of()
                     .mapColor(MapColor.PLANT)
                     .noCollision()
@@ -551,7 +551,7 @@ public class RegisterBlocks {
     );
 
     public static final Block POP_FLOWER = register("pop_flower",
-            properties -> new FlowerBlock(MobEffects.SATURATION, 0.0F, properties),
+            properties -> new FlowerBlock(MobEffects.JUMP_BOOST, 5.0F, properties),
             BlockBehaviour.Properties.of()
                     .mapColor(MapColor.PLANT)
                     .noCollision()

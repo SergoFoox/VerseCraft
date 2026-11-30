@@ -11,6 +11,7 @@ import net.minecraft.tags.ItemTags;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.item.crafting.Ingredient;
 import net.minecraft.world.item.crafting.Recipe;
+import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.SuspiciousEffectHolder;
 import net.sergofoox.versecraft.registry.RegisterBlocks;
@@ -18,6 +19,7 @@ import net.sergofoox.versecraft.registry.RegisterItems;
 import net.sergofoox.versecraft.tags.VerseBlocksTags;
 import org.jspecify.annotations.NonNull;
 
+import java.util.List;
 import java.util.concurrent.CompletableFuture;
 
 public class VerseRecipesProvider extends FabricRecipeProvider {
@@ -453,8 +455,15 @@ public class VerseRecipesProvider extends FabricRecipeProvider {
                 woodenBoat(RegisterItems.AZALEA_BOAT, RegisterBlocks.AZALEA_PLANKS);
                 chestBoat(RegisterItems.AZALEA_CHEST_BOAT, RegisterItems.AZALEA_BOAT);
 
-                if (RegisterBlocks.BUTTERCUP instanceof SuspiciousEffectHolder effectHolder) {
-                    suspiciousStew(RegisterBlocks.BUTTERCUP.asItem(), effectHolder);
+                for (Block flower : List.of(
+                        RegisterBlocks.BUTTERCUP,
+                        RegisterBlocks.BLUE_ROSE,
+                        RegisterBlocks.ICEFLOWER,
+                        RegisterBlocks.POP_FLOWER
+                )) {
+                    if (flower instanceof SuspiciousEffectHolder effectHolder) {
+                        suspiciousStew(flower.asItem(), effectHolder);
+                    }
                 }
             }
         };

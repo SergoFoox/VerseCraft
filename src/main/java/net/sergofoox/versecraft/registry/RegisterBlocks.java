@@ -873,5 +873,29 @@ public class RegisterBlocks {
         registerFuels();
         registerFlammability();
         registerComposting();
+        registerCalciteAliases();
+    }
+
+    private static void registerCalciteAliases() {
+        registerVanillaBlockAlias("calcite_stairs", "calcite_stairs");
+        registerVanillaBlockAlias("calcite_slab", "calcite_slab");
+        registerVanillaBlockAlias("calcite_wall", "calcite_wall");
+
+        registerVanillaBlockAlias("polished_calcite", "polished_calcite");
+        registerVanillaBlockAlias("polished_calcite_stairs", "polished_calcite_stairs");
+        registerVanillaBlockAlias("polished_calcite_slab", "polished_calcite_slab");
+        registerVanillaBlockAlias("polished_calcite_wall", "polished_calcite_wall");
+
+        registerVanillaBlockAlias("calcite_bricks", "polished_calcite_bricks");
+        registerVanillaBlockAlias("calcite_bricks_stairs", "polished_calcite_brick_stairs");
+        registerVanillaBlockAlias("calcite_bricks_slab", "polished_calcite_brick_slab");
+        registerVanillaBlockAlias("calcite_bricks_wall", "polished_calcite_brick_wall");
+    }
+
+    private static void registerVanillaBlockAlias(String oldPath, String vanillaPath) {
+        Identifier oldId = VerseCraft.id(oldPath);
+        Identifier vanillaId = Identifier.withDefaultNamespace(vanillaPath);
+        BuiltInRegistries.BLOCK.addAlias(oldId, vanillaId);
+        BuiltInRegistries.ITEM.addAlias(oldId, vanillaId);
     }
 }

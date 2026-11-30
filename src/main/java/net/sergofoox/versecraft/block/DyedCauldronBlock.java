@@ -110,7 +110,9 @@ public class DyedCauldronBlock extends AbstractCauldronBlock implements EntityBl
                 itemStack.set(DataComponents.DYED_COLOR, new DyedItemColor(color));
                 player.awardStat(Stats.ITEM_USED.get(itemStack.getItem()));
                 level.playSound(null, pos, SoundEvents.GENERIC_SPLASH, SoundSource.BLOCKS, 0.35f, 1.0f);
-                lowerFillLevel(state, level, pos);
+                if (!player.hasInfiniteMaterials()) {
+                    lowerFillLevel(state, level, pos);
+                }
             }
             return InteractionResult.SUCCESS;
         }

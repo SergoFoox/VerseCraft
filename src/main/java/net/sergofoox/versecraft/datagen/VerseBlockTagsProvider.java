@@ -316,6 +316,10 @@ public class VerseBlockTagsProvider extends FabricTagsProvider.BlockTagsProvider
                 .add(key(Blocks.SCULK_SHRIEKER))
                 .add(key(Blocks.GRINDSTONE))
                 .add(key(Blocks.LODESTONE));
+
+        tag(BlockTags.CAULDRONS)
+                .add(key(RegisterBlocks.DYED_WATER_CAULDRON))
+                .add(key(RegisterBlocks.POTION_CAULDRON));
     }
 
     private static ResourceKey<Block> key(Block block) {

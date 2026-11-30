@@ -156,6 +156,9 @@ public class VerseItemTagsProvider extends FabricTagsProvider.ItemTagsProvider {
 
         tag(BlockItemTags.WOODEN_TRAPDOORS.item())
                 .add(key(RegisterBlocks.AZALEA_TRAPDOOR));
+
+        tag(BlockItemTags.WOODEN_SHELVES.item())
+                .add(key(RegisterBlocks.AZALEA_SHELF));
     }
 
     private static ResourceKey<Item> key(ItemLike item) {

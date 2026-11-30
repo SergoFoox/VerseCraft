@@ -42,6 +42,7 @@ public class VerseBlocksLootTableProvider extends FabricBlockLootSubProvider {
         add(RegisterBlocks.AZALEA_DOOR, this::createDoorTable);
         dropSelf(RegisterBlocks.AZALEA_TRAPDOOR);
         dropSelf(RegisterBlocks.AZALEA_BUTTON);
+        dropSelf(RegisterBlocks.AZALEA_PRESSURE_PLATE);
         dropSelf(RegisterBlocks.AZALEA_SHELF);
         dropSelf(RegisterBlocks.AZALEA_SIGN);
         dropSelf(RegisterBlocks.AZALEA_HANGING_SIGN);

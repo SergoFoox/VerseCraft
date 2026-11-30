@@ -275,7 +275,7 @@ public class RegisterBlocks {
                     .sound(BlockSoundSets.WOOD)));
 
     public static final Block POPLAR_MOSAIC_STAIRS = register("poplar_mosaic_stairs",
-            properties -> new StairBlock(RegisterBlocks.PALE_OAK_MOSAIC.defaultBlockState(),
+            properties -> new StairBlock(RegisterBlocks.POPLAR_MOSAIC.defaultBlockState(),
                     properties.strength(2f,3f).sound(BlockSoundSets.WOOD)));
 
     public static final Block POPLAR_MOSAIC_SLAB = register("poplar_mosaic_slab",
@@ -535,7 +535,7 @@ public class RegisterBlocks {
                     .pushReaction(PushReaction.POPPED)
     );
 
-    public static final Block ICEFLOWER_CROP = register("iceflower_crop",
+    public static final Block ICEFLOWER_CROP = registerBlockWithoutBlockItem("iceflower_crop",
             IceflowerCropBlock::new,
             BlockBehaviour.Properties.of()
                     .mapColor(MapColor.PLANT)
@@ -545,7 +545,7 @@ public class RegisterBlocks {
                     .pushReaction(PushReaction.POPPED)
     );
 
-    public static final Block POTTED_ICEFLOWER = register("potted_iceflower",
+    public static final Block POTTED_ICEFLOWER = registerBlockWithoutBlockItem("potted_iceflower",
             properties -> new FlowerPotBlock(ICEFLOWER, properties),
             Blocks.flowerPotProperties()
     );
@@ -561,7 +561,7 @@ public class RegisterBlocks {
                     .pushReaction(PushReaction.POPPED)
     );
 
-    public static final Block POTTED_POP_FLOWER = register("potted_pop_flower",
+    public static final Block POTTED_POP_FLOWER = registerBlockWithoutBlockItem("potted_pop_flower",
             properties -> new FlowerPotBlock(POP_FLOWER, properties),
             Blocks.flowerPotProperties()
     );

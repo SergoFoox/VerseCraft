@@ -1,8 +1,8 @@
 {
   "pack": {
     "min_format": 65,
-    "max_format": 103,
-    "pack_format": 103,
+    "max_format": 104,
+    "pack_format": 104,
     "description": "VerseCraft Calcite Textures"
   }
 }

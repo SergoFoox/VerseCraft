@@ -77,6 +77,10 @@ public class RegisterCreativeInventorySorting {
             //Cracked Tuff
             output.insertAfter(Blocks.TUFF_BRICKS, RegisterBlocks.CRACKED_TUFF_BRICKS);
 
+            //Calcite
+            output.insertAfter(Blocks.CALCITE_WALL, RegisterBlocks.CHISELED_CALCITE);
+            output.insertAfter(Blocks.POLISHED_CALCITE_BRICKS, RegisterBlocks.CRACKED_CALCITE_BRICKS);
+            output.insertAfter(Blocks.POLISHED_CALCITE_BRICK_WALL, RegisterBlocks.CHISELED_CALCITE_BRICKS);
 
             //Dripstone
             output.insertAfter(Blocks.CHISELED_TUFF_BRICKS, Blocks.DRIPSTONE_BLOCK);

@@ -157,6 +157,16 @@ public class VerseRecipesProvider extends FabricRecipeProvider {
                 //Tuff
                 smeltingResultFromBase(RegisterBlocks.CRACKED_TUFF_BRICKS, Blocks.TUFF_BRICKS);
 
+                //Calcite
+                chiseled(RecipeCategory.BUILDING_BLOCKS, RegisterBlocks.CHISELED_CALCITE, Blocks.CALCITE_SLAB);
+                stonecutterResultFromBase(RecipeCategory.BUILDING_BLOCKS, RegisterBlocks.CHISELED_CALCITE, Blocks.CALCITE, 1);
+
+                smeltingResultFromBase(RegisterBlocks.CRACKED_CALCITE_BRICKS, Blocks.POLISHED_CALCITE_BRICKS);
+
+                chiseled(RecipeCategory.BUILDING_BLOCKS, RegisterBlocks.CHISELED_CALCITE_BRICKS, Blocks.POLISHED_CALCITE_BRICK_SLAB);
+                stonecutterResultFromBase(RecipeCategory.BUILDING_BLOCKS, RegisterBlocks.CHISELED_CALCITE_BRICKS, Blocks.POLISHED_CALCITE_BRICKS, 1);
+                stonecutterResultFromBase(RecipeCategory.BUILDING_BLOCKS, RegisterBlocks.CHISELED_CALCITE_BRICKS, Blocks.POLISHED_CALCITE, 1);
+                stonecutterResultFromBase(RecipeCategory.BUILDING_BLOCKS, RegisterBlocks.CHISELED_CALCITE_BRICKS, Blocks.CALCITE, 1);
 
                 //Dripstone
                 stairBuilder(RegisterBlocks.DRIPSTONE_STAIRS, Ingredient.of(Blocks.DRIPSTONE_BLOCK))

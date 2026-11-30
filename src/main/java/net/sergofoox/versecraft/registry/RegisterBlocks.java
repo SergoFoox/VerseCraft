@@ -325,6 +325,20 @@ public class RegisterBlocks {
             properties -> new TuffGolemStatueBlock(DyeColor.RED, properties.strength(1.5f, 6.0f).sound(BlockSoundSets.TUFF).noOcclusion().requiresCorrectToolForDrops())
     );
 
+    //Calcite
+
+    public static final Block CHISELED_CALCITE = register("chiseled_calcite",
+            properties -> new Block(properties.strength(0.75f, 0.75f)
+                    .sound(BlockSoundSets.CALCITE).requiresCorrectToolForDrops()));
+
+    public static final Block CRACKED_CALCITE_BRICKS = register("cracked_calcite_bricks",
+            properties -> new Block(properties.strength(0.75f, 0.75f)
+                    .sound(BlockSoundSets.CALCITE).requiresCorrectToolForDrops()));
+
+    public static final Block CHISELED_CALCITE_BRICKS = register("chiseled_calcite_bricks",
+            properties -> new Block(properties.strength(0.75f, 0.75f)
+                    .sound(BlockSoundSets.CALCITE).requiresCorrectToolForDrops()));
+
     //Dripstone
 
     public static final Block DRIPSTONE_STAIRS = register("dripstone_stairs",

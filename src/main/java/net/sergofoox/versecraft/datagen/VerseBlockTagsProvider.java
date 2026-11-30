@@ -80,7 +80,10 @@ public class VerseBlockTagsProvider extends FabricTagsProvider.BlockTagsProvider
                 .add(key(RegisterBlocks.GRANITE_BRICKS_STAIRS))
                 .add(key(RegisterBlocks.GRANITE_BRICKS_SLAB))
                 .add(key(RegisterBlocks.GRANITE_BRICKS_WALL))
-                .add(key(RegisterBlocks.CHISELED_GRANITE_BRICKS));
+                .add(key(RegisterBlocks.CHISELED_GRANITE_BRICKS))
+                .add(key(RegisterBlocks.CHISELED_CALCITE))
+                .add(key(RegisterBlocks.CRACKED_CALCITE_BRICKS))
+                .add(key(RegisterBlocks.CHISELED_CALCITE_BRICKS));
 
         tag(BlockTags.MINEABLE_WITH_AXE)
                 .add(key(RegisterBlocks.AZALEA_MOSAIC))

@@ -52,6 +52,12 @@ public class TuffGolemStatueBlockEntityRenderer implements BlockEntityRenderer<T
     public static final float SPIKE_SCALE = 0.5F;
     public static final float SPIKE_X_ROTATION = 90.0F;
 
+    public static final float ICICLE_X_OFFSET = 0.0F;
+    public static final float ICICLE_Y_OFFSET = 0.5825F;
+    public static final float ICICLE_Z_OFFSET = -0.61F;
+    public static final float ICICLE_SCALE = 0.5F;
+    public static final float ICICLE_X_ROTATION = 90.0F;
+
     public static final float DOOR_X_OFFSET = 0.0F;
     public static final float DOOR_Y_OFFSET = 0.5825F;
     public static final float DOOR_Z_OFFSET = -0.55F;
@@ -89,9 +95,10 @@ public class TuffGolemStatueBlockEntityRenderer implements BlockEntityRenderer<T
             renderState.isBanner = stack.getItem() instanceof BannerItem;
             renderState.isBed = (stack.getItem() instanceof BlockItem blockItem) && (blockItem.getBlock() instanceof AbstractBedBlock);
             renderState.isSpike = stack.is(Items.POINTED_DRIPSTONE) || stack.is(Items.SULFUR_SPIKE);
+            renderState.isIcicle = stack.is(Items.ICICLE);
             renderState.isDoor = (stack.getItem() instanceof BlockItem blockItem) && (blockItem.getBlock() instanceof DoorBlock);
             boolean is3dGeometry = renderState.item.usesBlockLight() || (stack.getItem() instanceof BlockItem && renderState.item.getModelBoundingBox().getZsize() > 0.15);
-            renderState.isBlock = is3dGeometry && !isCopperGolem && !(stack.getItem() instanceof DispensibleContainerItem) && !renderState.isBed && !renderState.isBanner && !renderState.isSpike && !renderState.isDoor;
+            renderState.isBlock = is3dGeometry && !isCopperGolem && !(stack.getItem() instanceof DispensibleContainerItem) && !renderState.isBed && !renderState.isBanner && !renderState.isSpike && !renderState.isIcicle && !renderState.isDoor;
         } else {
             renderState.item.clear();
             renderState.isBlock = false;
@@ -99,6 +106,7 @@ public class TuffGolemStatueBlockEntityRenderer implements BlockEntityRenderer<T
             renderState.isBed = false;
             renderState.isBanner = false;
             renderState.isSpike = false;
+            renderState.isIcicle = false;
             renderState.isDoor = false;
         }
     }
@@ -121,6 +129,10 @@ public class TuffGolemStatueBlockEntityRenderer implements BlockEntityRenderer<T
                 poseStack.translate(SPIKE_X_OFFSET, SPIKE_Y_OFFSET, SPIKE_Z_OFFSET);
                 poseStack.rotateDegrees(Axis.XP, SPIKE_X_ROTATION);
                 poseStack.scale(SPIKE_SCALE, SPIKE_SCALE, SPIKE_SCALE);
+            } else if (renderState.isIcicle) {
+                poseStack.translate(ICICLE_X_OFFSET, ICICLE_Y_OFFSET, ICICLE_Z_OFFSET);
+                poseStack.rotateDegrees(Axis.XP, ICICLE_X_ROTATION);
+                poseStack.scale(ICICLE_SCALE, ICICLE_SCALE, ICICLE_SCALE);
             } else if (renderState.isBed) {
                 poseStack.translate(BED_X_OFFSET, BED_Y_OFFSET, BED_Z_OFFSET);
                 poseStack.rotateDegrees(Axis.XP, 90.0F);

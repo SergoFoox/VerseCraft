@@ -7,6 +7,9 @@ import net.minecraft.world.Difficulty;
 import net.minecraft.world.level.storage.loot.LootContext;
 import net.minecraft.world.level.storage.loot.predicates.LootItemCondition;
 
+import net.minecraft.world.level.storage.loot.ValidationContext;
+import org.jetbrains.annotations.Nullable;
+
 public record RandomDifficultyChanceCondition(float defaultChance, float peacefulChance, float hardChance) implements LootItemCondition {
 
     public static final MapCodec<RandomDifficultyChanceCondition> MAP_CODEC = RecordCodecBuilder.mapCodec(inst -> inst.group(
@@ -18,6 +21,16 @@ public record RandomDifficultyChanceCondition(float defaultChance, float peacefu
     @Override
     public MapCodec<? extends LootItemCondition> codec() {
         return MAP_CODEC;
+    }
+
+    @Nullable
+    @Override
+    public Boolean constantValue(ConstantConditionEvaluationContext context) {
+        return null;
+    }
+
+    @Override
+    public void validate(ValidationContext context) {
     }
 
     @Override

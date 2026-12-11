@@ -11,6 +11,7 @@ import net.minecraft.tags.ItemTags;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.item.crafting.Ingredient;
 import net.minecraft.world.item.crafting.Recipe;
+import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.SuspiciousEffectHolder;
 import net.sergofoox.versecraft.registry.RegisterBlocks;
@@ -18,6 +19,7 @@ import net.sergofoox.versecraft.registry.RegisterItems;
 import net.sergofoox.versecraft.tags.VerseBlocksTags;
 import org.jspecify.annotations.NonNull;
 
+import java.util.List;
 import java.util.concurrent.CompletableFuture;
 
 public class VerseRecipesProvider extends FabricRecipeProvider {
@@ -158,63 +160,14 @@ public class VerseRecipesProvider extends FabricRecipeProvider {
                 smeltingResultFromBase(RegisterBlocks.CRACKED_TUFF_BRICKS, Blocks.TUFF_BRICKS);
 
                 //Calcite
-                stairBuilder(RegisterBlocks.CALCITE_STAIRS, Ingredient.of(Blocks.CALCITE))
-                        .unlockedBy(getHasName(Blocks.CALCITE), has(Blocks.CALCITE))
-                        .save(this.output);
-                slab(RecipeCategory.BUILDING_BLOCKS, RegisterBlocks.CALCITE_SLAB, Blocks.CALCITE);
-                wall(RecipeCategory.DECORATIONS, RegisterBlocks.CALCITE_WALL, Blocks.CALCITE);
-                chiseled(RecipeCategory.BUILDING_BLOCKS, RegisterBlocks.CHISELED_CALCITE, RegisterBlocks.CALCITE_SLAB);
-
-                stonecutterResultFromBase(RecipeCategory.BUILDING_BLOCKS, RegisterBlocks.CALCITE_STAIRS, Blocks.CALCITE, 1);
-                stonecutterResultFromBase(RecipeCategory.BUILDING_BLOCKS, RegisterBlocks.CALCITE_SLAB, Blocks.CALCITE, 2);
-                stonecutterResultFromBase(RecipeCategory.DECORATIONS, RegisterBlocks.CALCITE_WALL, Blocks.CALCITE, 1);
+                chiseled(RecipeCategory.BUILDING_BLOCKS, RegisterBlocks.CHISELED_CALCITE, Blocks.CALCITE_SLAB);
                 stonecutterResultFromBase(RecipeCategory.BUILDING_BLOCKS, RegisterBlocks.CHISELED_CALCITE, Blocks.CALCITE, 1);
 
-                //Polished Calcite
-                polished(RecipeCategory.BUILDING_BLOCKS, RegisterBlocks.POLISHED_CALCITE, Blocks.CALCITE);
-                stonecutterResultFromBase(RecipeCategory.BUILDING_BLOCKS, RegisterBlocks.POLISHED_CALCITE, Blocks.CALCITE, 1);
+                smeltingResultFromBase(RegisterBlocks.CRACKED_CALCITE_BRICKS, Blocks.POLISHED_CALCITE_BRICKS);
 
-                stairBuilder(RegisterBlocks.POLISHED_CALCITE_STAIRS, Ingredient.of(RegisterBlocks.POLISHED_CALCITE))
-                        .unlockedBy(getHasName(RegisterBlocks.POLISHED_CALCITE), has(RegisterBlocks.POLISHED_CALCITE))
-                        .save(this.output);
-                stonecutterResultFromBase(RecipeCategory.BUILDING_BLOCKS, RegisterBlocks.POLISHED_CALCITE_STAIRS, RegisterBlocks.POLISHED_CALCITE, 1);
-                stonecutterResultFromBase(RecipeCategory.BUILDING_BLOCKS, RegisterBlocks.POLISHED_CALCITE_STAIRS, Blocks.CALCITE, 1);
-
-                slab(RecipeCategory.BUILDING_BLOCKS, RegisterBlocks.POLISHED_CALCITE_SLAB, RegisterBlocks.POLISHED_CALCITE);
-                stonecutterResultFromBase(RecipeCategory.BUILDING_BLOCKS, RegisterBlocks.POLISHED_CALCITE_SLAB, RegisterBlocks.POLISHED_CALCITE, 2);
-                stonecutterResultFromBase(RecipeCategory.BUILDING_BLOCKS, RegisterBlocks.POLISHED_CALCITE_SLAB, Blocks.CALCITE, 2);
-
-                wall(RecipeCategory.DECORATIONS, RegisterBlocks.POLISHED_CALCITE_WALL, RegisterBlocks.POLISHED_CALCITE);
-                stonecutterResultFromBase(RecipeCategory.DECORATIONS, RegisterBlocks.POLISHED_CALCITE_WALL, RegisterBlocks.POLISHED_CALCITE, 1);
-                stonecutterResultFromBase(RecipeCategory.DECORATIONS, RegisterBlocks.POLISHED_CALCITE_WALL, Blocks.CALCITE, 1);
-
-                //Calcite Bricks
-                polished(RecipeCategory.BUILDING_BLOCKS, RegisterBlocks.CALCITE_BRICKS, RegisterBlocks.POLISHED_CALCITE);
-                stonecutterResultFromBase(RecipeCategory.BUILDING_BLOCKS, RegisterBlocks.CALCITE_BRICKS, RegisterBlocks.POLISHED_CALCITE, 1);
-                stonecutterResultFromBase(RecipeCategory.BUILDING_BLOCKS, RegisterBlocks.CALCITE_BRICKS, Blocks.CALCITE, 1);
-
-                smeltingResultFromBase(RegisterBlocks.CRACKED_CALCITE_BRICKS, RegisterBlocks.CALCITE_BRICKS);
-
-                stairBuilder(RegisterBlocks.CALCITE_BRICKS_STAIRS, Ingredient.of(RegisterBlocks.CALCITE_BRICKS))
-                        .unlockedBy(getHasName(RegisterBlocks.CALCITE_BRICKS), has(RegisterBlocks.CALCITE_BRICKS))
-                        .save(this.output);
-                stonecutterResultFromBase(RecipeCategory.BUILDING_BLOCKS, RegisterBlocks.CALCITE_BRICKS_STAIRS, RegisterBlocks.CALCITE_BRICKS, 1);
-                stonecutterResultFromBase(RecipeCategory.BUILDING_BLOCKS, RegisterBlocks.CALCITE_BRICKS_STAIRS, RegisterBlocks.POLISHED_CALCITE, 1);
-                stonecutterResultFromBase(RecipeCategory.BUILDING_BLOCKS, RegisterBlocks.CALCITE_BRICKS_STAIRS, Blocks.CALCITE, 1);
-
-                slab(RecipeCategory.BUILDING_BLOCKS, RegisterBlocks.CALCITE_BRICKS_SLAB, RegisterBlocks.CALCITE_BRICKS);
-                stonecutterResultFromBase(RecipeCategory.BUILDING_BLOCKS, RegisterBlocks.CALCITE_BRICKS_SLAB, RegisterBlocks.CALCITE_BRICKS, 2);
-                stonecutterResultFromBase(RecipeCategory.BUILDING_BLOCKS, RegisterBlocks.CALCITE_BRICKS_SLAB, RegisterBlocks.POLISHED_CALCITE, 2);
-                stonecutterResultFromBase(RecipeCategory.BUILDING_BLOCKS, RegisterBlocks.CALCITE_BRICKS_SLAB, Blocks.CALCITE, 2);
-
-                wall(RecipeCategory.DECORATIONS, RegisterBlocks.CALCITE_BRICKS_WALL, RegisterBlocks.CALCITE_BRICKS);
-                stonecutterResultFromBase(RecipeCategory.DECORATIONS, RegisterBlocks.CALCITE_BRICKS_WALL, RegisterBlocks.CALCITE_BRICKS, 1);
-                stonecutterResultFromBase(RecipeCategory.DECORATIONS, RegisterBlocks.CALCITE_BRICKS_WALL, RegisterBlocks.POLISHED_CALCITE, 1);
-                stonecutterResultFromBase(RecipeCategory.DECORATIONS, RegisterBlocks.CALCITE_BRICKS_WALL, Blocks.CALCITE, 1);
-
-                chiseled(RecipeCategory.BUILDING_BLOCKS, RegisterBlocks.CHISELED_CALCITE_BRICKS, RegisterBlocks.CALCITE_BRICKS_SLAB);
-                stonecutterResultFromBase(RecipeCategory.BUILDING_BLOCKS, RegisterBlocks.CHISELED_CALCITE_BRICKS, RegisterBlocks.CALCITE_BRICKS, 1);
-                stonecutterResultFromBase(RecipeCategory.BUILDING_BLOCKS, RegisterBlocks.CHISELED_CALCITE_BRICKS, RegisterBlocks.POLISHED_CALCITE, 1);
+                chiseled(RecipeCategory.BUILDING_BLOCKS, RegisterBlocks.CHISELED_CALCITE_BRICKS, Blocks.POLISHED_CALCITE_BRICK_SLAB);
+                stonecutterResultFromBase(RecipeCategory.BUILDING_BLOCKS, RegisterBlocks.CHISELED_CALCITE_BRICKS, Blocks.POLISHED_CALCITE_BRICKS, 1);
+                stonecutterResultFromBase(RecipeCategory.BUILDING_BLOCKS, RegisterBlocks.CHISELED_CALCITE_BRICKS, Blocks.POLISHED_CALCITE, 1);
                 stonecutterResultFromBase(RecipeCategory.BUILDING_BLOCKS, RegisterBlocks.CHISELED_CALCITE_BRICKS, Blocks.CALCITE, 1);
 
                 //Dripstone
@@ -502,8 +455,15 @@ public class VerseRecipesProvider extends FabricRecipeProvider {
                 woodenBoat(RegisterItems.AZALEA_BOAT, RegisterBlocks.AZALEA_PLANKS);
                 chestBoat(RegisterItems.AZALEA_CHEST_BOAT, RegisterItems.AZALEA_BOAT);
 
-                if (RegisterBlocks.BUTTERCUP instanceof SuspiciousEffectHolder effectHolder) {
-                    suspiciousStew(RegisterBlocks.BUTTERCUP.asItem(), effectHolder);
+                for (Block flower : List.of(
+                        RegisterBlocks.BUTTERCUP,
+                        RegisterBlocks.BLUE_ROSE,
+                        RegisterBlocks.ICEFLOWER,
+                        RegisterBlocks.POP_FLOWER
+                )) {
+                    if (flower instanceof SuspiciousEffectHolder effectHolder) {
+                        suspiciousStew(flower.asItem(), effectHolder);
+                    }
                 }
             }
         };

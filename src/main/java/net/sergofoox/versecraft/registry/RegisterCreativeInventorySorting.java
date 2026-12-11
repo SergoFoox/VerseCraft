@@ -78,25 +78,9 @@ public class RegisterCreativeInventorySorting {
             output.insertAfter(Blocks.TUFF_BRICKS, RegisterBlocks.CRACKED_TUFF_BRICKS);
 
             //Calcite
-            output.insertAfter(Blocks.REINFORCED_DEEPSLATE, Blocks.CALCITE);
-            output.insertAfter(Blocks.CALCITE, RegisterBlocks.CALCITE_STAIRS);
-            output.insertAfter(RegisterBlocks.CALCITE_STAIRS, RegisterBlocks.CALCITE_SLAB);
-            output.insertAfter(RegisterBlocks.CALCITE_SLAB, RegisterBlocks.CALCITE_WALL);
-            output.insertAfter(RegisterBlocks.CALCITE_WALL, RegisterBlocks.CHISELED_CALCITE);
-            output.insertAfter(RegisterBlocks.CHISELED_CALCITE, RegisterBlocks.POLISHED_CALCITE);
-
-            //Polished Calcite
-            output.insertAfter(RegisterBlocks.POLISHED_CALCITE, RegisterBlocks.POLISHED_CALCITE_STAIRS);
-            output.insertAfter(RegisterBlocks.POLISHED_CALCITE_STAIRS, RegisterBlocks.POLISHED_CALCITE_SLAB);
-            output.insertAfter(RegisterBlocks.POLISHED_CALCITE_SLAB, RegisterBlocks.POLISHED_CALCITE_WALL);
-            output.insertAfter(RegisterBlocks.POLISHED_CALCITE_WALL, RegisterBlocks.CALCITE_BRICKS);
-
-            //Calcite Bricks
-            output.insertAfter(RegisterBlocks.CALCITE_BRICKS, RegisterBlocks.CRACKED_CALCITE_BRICKS);
-            output.insertAfter(RegisterBlocks.CRACKED_CALCITE_BRICKS, RegisterBlocks.CALCITE_BRICKS_STAIRS);
-            output.insertAfter(RegisterBlocks.CALCITE_BRICKS_STAIRS, RegisterBlocks.CALCITE_BRICKS_SLAB);
-            output.insertAfter(RegisterBlocks.CALCITE_BRICKS_SLAB, RegisterBlocks.CALCITE_BRICKS_WALL);
-            output.insertAfter(RegisterBlocks.CALCITE_BRICKS_WALL, RegisterBlocks.CHISELED_CALCITE_BRICKS);
+            output.insertAfter(Blocks.CALCITE_WALL, RegisterBlocks.CHISELED_CALCITE);
+            output.insertAfter(Blocks.POLISHED_CALCITE_BRICKS, RegisterBlocks.CRACKED_CALCITE_BRICKS);
+            output.insertAfter(Blocks.POLISHED_CALCITE_BRICK_WALL, RegisterBlocks.CHISELED_CALCITE_BRICKS);
 
             //Dripstone
             output.insertAfter(Blocks.CHISELED_TUFF_BRICKS, Blocks.DRIPSTONE_BLOCK);

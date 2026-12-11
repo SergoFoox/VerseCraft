@@ -56,6 +56,8 @@ public class Moobloom extends AbstractCow implements Shearable {
             SynchedEntityData.defineId(Moobloom.class, EntityDataSerializers.BYTE);
     private static final EntityDataAccessor<Boolean> DATA_IS_GOLDEN =
             SynchedEntityData.defineId(Moobloom.class, EntityDataSerializers.BOOLEAN);
+    private static final EntityDataAccessor<Boolean> DATA_HAS_STEW_EFFECTS =
+            SynchedEntityData.defineId(Moobloom.class, EntityDataSerializers.BOOLEAN);
 
     @Nullable
     private SuspiciousStewEffects stewEffects;
@@ -77,6 +79,7 @@ public class Moobloom extends AbstractCow implements Shearable {
         super.defineSynchedData(builder);
         builder.define(DATA_FLOWER_MASK, ALL_FLOWERS);
         builder.define(DATA_IS_GOLDEN, false);
+        builder.define(DATA_HAS_STEW_EFFECTS, false);
     }
 
     @Override
@@ -95,6 +98,14 @@ public class Moobloom extends AbstractCow implements Shearable {
 
     public void setGolden(boolean golden) {
         this.entityData.set(DATA_IS_GOLDEN, golden);
+    }
+
+    public boolean hasStewEffects() {
+        return this.entityData.get(DATA_HAS_STEW_EFFECTS);
+    }
+
+    private void setHasStewEffects(boolean hasStewEffects) {
+        this.entityData.set(DATA_HAS_STEW_EFFECTS, hasStewEffects);
     }
 
     public void turnGolden() {
@@ -365,10 +376,15 @@ public class Moobloom extends AbstractCow implements Shearable {
         ItemStack itemStack = player.getItemInHand(hand);
 
         if (itemStack.is(Items.BOWL) && !this.isBaby()) {
-            if (this.stewEffects != null) {
+            if (this.hasStewEffects()) {
                 ItemStack stewStack = new ItemStack(Items.SUSPICIOUS_STEW);
-                stewStack.set(DataComponents.SUSPICIOUS_STEW_EFFECTS, this.stewEffects);
-                this.stewEffects = null;
+                if (!this.level().isClientSide()) {
+                    if (this.stewEffects != null) {
+                        stewStack.set(DataComponents.SUSPICIOUS_STEW_EFFECTS, this.stewEffects);
+                    }
+                    this.stewEffects = null;
+                    this.setHasStewEffects(false);
+                }
                 ItemStack resultStack = ItemUtils.createFilledResult(itemStack, player, stewStack, false);
                 player.setItemInHand(hand, resultStack);
                 this.playSound(SoundEvents.MOOSHROOM_MILK, 1.0F, 1.0F);
@@ -387,7 +403,7 @@ public class Moobloom extends AbstractCow implements Shearable {
         }
 
         if (!this.isBaby() && (itemStack.is(Items.BROWN_MUSHROOM) || itemStack.is(Items.RED_MUSHROOM))) {
-            if (this.stewEffects != null) {
+            if (this.hasStewEffects()) {
                 if (this.level() instanceof ServerLevel serverLevel) {
                     serverLevel.sendParticles(
                             ParticleTypes.SMOKE,
@@ -401,12 +417,13 @@ public class Moobloom extends AbstractCow implements Shearable {
                             0.0
                     );
                 }
-                return InteractionResult.SUCCESS;
+                return InteractionResult.PASS;
             }
 
             if (!this.level().isClientSide()) {
                 SuspiciousEffectHolder effectHolder = SuspiciousEffectHolder.tryGet(this.isGolden() ? Blocks.GOLDEN_DANDELION : RegisterBlocks.BUTTERCUP);
                 this.stewEffects = effectHolder != null ? effectHolder.getSuspiciousEffects() : ((FlowerBlock) RegisterBlocks.BUTTERCUP).getSuspiciousEffects();
+                this.setHasStewEffects(true);
                 this.playSound(SoundEvents.MOOSHROOM_EAT, 2.0F, 1.0F);
                 itemStack.consume(1, player);
                 if (this.level() instanceof ServerLevel serverLevel) {
@@ -491,6 +508,7 @@ public class Moobloom extends AbstractCow implements Shearable {
     protected void readAdditionalSaveData(ValueInput input) {
         super.readAdditionalSaveData(input);
         this.stewEffects = input.read("stew_effects", SuspiciousStewEffects.CODEC).orElse(null);
+        this.setHasStewEffects(this.stewEffects != null);
         Optional<String> typeOpt = input.getString("Type");
         if (typeOpt.isPresent()) {
             this.setGolden("golden".equalsIgnoreCase(typeOpt.get()));

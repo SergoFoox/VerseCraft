@@ -1,6 +1,6 @@
 {
   "type": "minecraft:stonecutting",
-  "ingredient": "versecraft:polished_calcite",
+  "ingredient": "minecraft:polished_calcite",
   "result": {
     "id": "versecraft:chiseled_calcite_bricks"
   }

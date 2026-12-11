@@ -1,11 +1,11 @@
 {
   "parent": "minecraft:recipes/root",
   "criteria": {
-    "has_calcite_bricks": {
+    "has_polished_calcite_bricks": {
       "conditions": {
         "items": [
           {
-            "items": "versecraft:calcite_bricks"
+            "items": "minecraft:polished_calcite_bricks"
           }
         ]
       },
@@ -21,7 +21,7 @@
   "requirements": [
     [
       "has_the_recipe",
-      "has_calcite_bricks"
+      "has_polished_calcite_bricks"
     ]
   ],
   "rewards": {

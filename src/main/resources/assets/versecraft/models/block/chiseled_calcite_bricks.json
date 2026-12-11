@@ -1,7 +1,7 @@
 {
   "parent": "minecraft:block/cube_column",
   "textures": {
-    "end": "versecraft:block/chiseled_calcite_bricks_top",
+    "end": "minecraft:block/calcite_pillar_top",
     "side": "versecraft:block/chiseled_calcite_bricks"
   }
 }

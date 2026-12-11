@@ -13,6 +13,8 @@ import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.decoration.ArmorStand;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.Level;
+import net.minecraft.world.level.storage.ValueInput;
+import net.minecraft.world.level.storage.ValueOutput;
 import net.minecraft.world.phys.Vec3;
 import net.sergofoox.versecraft.util.ArmorStandPoseAccessor;
 import org.spongepowered.asm.mixin.Mixin;
@@ -102,7 +104,10 @@ public abstract class ArmorStandMixin extends LivingEntity implements ArmorStand
     @Inject(method = "interact", at = @At("HEAD"), cancellable = true)
     private void versecraft$onInteract(Player player, InteractionHand hand, Vec3 hitPos, CallbackInfoReturnable<InteractionResult> cir) {
         if (player.isShiftKeyDown() && hand == InteractionHand.MAIN_HAND) {
-            int nextIndex = (this.versecraft$poseIndex + 1) % VERSECRAFT$BEDROCK_POSES.length;
+            int currentIndex = this.level().isClientSide()
+                    ? this.versecraft$findMatchingPoseIndex(this.versecraft$poseIndex)
+                    : this.versecraft$poseIndex;
+            int nextIndex = (currentIndex + 1) % VERSECRAFT$BEDROCK_POSES.length;
             this.versecraft$poseIndex = nextIndex;
 
             if (!this.level().isClientSide()) {
@@ -114,6 +119,46 @@ public abstract class ArmorStandMixin extends LivingEntity implements ArmorStand
             }
             cir.setReturnValue(InteractionResult.SUCCESS);
         }
+    }
+
+    @Inject(method = "addAdditionalSaveData", at = @At("TAIL"))
+    private void versecraft$savePoseData(ValueOutput output, CallbackInfo ci) {
+        output.putInt("VerseCraftPoseIndex", this.versecraft$poseIndex);
+        output.putInt("VerseCraftLastRedstoneSignal", this.versecraft$lastRedstoneSignal);
+    }
+
+    @Inject(method = "readAdditionalSaveData", at = @At("TAIL"))
+    private void versecraft$readPoseData(ValueInput input, CallbackInfo ci) {
+        int fallbackIndex = this.versecraft$findMatchingPoseIndex(0);
+        this.versecraft$poseIndex = Math.clamp(
+                input.getIntOr("VerseCraftPoseIndex", fallbackIndex),
+                0,
+                VERSECRAFT$BEDROCK_POSES.length - 1
+        );
+        this.versecraft$lastRedstoneSignal = input.getIntOr("VerseCraftLastRedstoneSignal", 0);
+    }
+
+    @Unique
+    private int versecraft$findMatchingPoseIndex(int fallback) {
+        Rotations head = this.getHeadPose();
+        Rotations body = this.getBodyPose();
+        Rotations rightArm = this.getRightArmPose();
+        Rotations leftArm = this.getLeftArmPose();
+        Rotations rightLeg = this.getRightLegPose();
+        Rotations leftLeg = this.getLeftLegPose();
+
+        for (int i = 0; i < VERSECRAFT$BEDROCK_POSES.length; i++) {
+            BedrockPose pose = VERSECRAFT$BEDROCK_POSES[i];
+            if (head.equals(pose.head())
+                    && body.equals(pose.body())
+                    && rightArm.equals(pose.rightArm())
+                    && leftArm.equals(pose.leftArm())
+                    && rightLeg.equals(pose.rightLeg())
+                    && leftLeg.equals(pose.leftLeg())) {
+                return i;
+            }
+        }
+        return fallback;
     }
 
     @Inject(method = "onSyncedDataUpdated", at = @At("TAIL"))

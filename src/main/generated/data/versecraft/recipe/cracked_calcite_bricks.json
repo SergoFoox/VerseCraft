@@ -3,7 +3,7 @@
   "category": "blocks",
   "cookingtime": 200,
   "experience": 0.1,
-  "ingredient": "versecraft:calcite_bricks",
+  "ingredient": "minecraft:polished_calcite_bricks",
   "result": {
     "id": "versecraft:cracked_calcite_bricks"
   }

@@ -81,19 +81,8 @@ public class VerseBlockTagsProvider extends FabricTagsProvider.BlockTagsProvider
                 .add(key(RegisterBlocks.GRANITE_BRICKS_SLAB))
                 .add(key(RegisterBlocks.GRANITE_BRICKS_WALL))
                 .add(key(RegisterBlocks.CHISELED_GRANITE_BRICKS))
-                .add(key(RegisterBlocks.CALCITE_STAIRS))
-                .add(key(RegisterBlocks.CALCITE_SLAB))
-                .add(key(RegisterBlocks.CALCITE_WALL))
                 .add(key(RegisterBlocks.CHISELED_CALCITE))
-                .add(key(RegisterBlocks.POLISHED_CALCITE))
-                .add(key(RegisterBlocks.POLISHED_CALCITE_STAIRS))
-                .add(key(RegisterBlocks.POLISHED_CALCITE_SLAB))
-                .add(key(RegisterBlocks.POLISHED_CALCITE_WALL))
-                .add(key(RegisterBlocks.CALCITE_BRICKS))
                 .add(key(RegisterBlocks.CRACKED_CALCITE_BRICKS))
-                .add(key(RegisterBlocks.CALCITE_BRICKS_STAIRS))
-                .add(key(RegisterBlocks.CALCITE_BRICKS_SLAB))
-                .add(key(RegisterBlocks.CALCITE_BRICKS_WALL))
                 .add(key(RegisterBlocks.CHISELED_CALCITE_BRICKS));
 
         tag(BlockTags.MINEABLE_WITH_AXE)
@@ -211,9 +200,6 @@ public class VerseBlockTagsProvider extends FabricTagsProvider.BlockTagsProvider
                 .add(key(RegisterBlocks.PALE_OAK_MOSAIC_SLAB))
                 .add(key(RegisterBlocks.POPLAR_MOSAIC_SLAB))
                 .add(key(RegisterBlocks.WARPED_MOSAIC_SLAB))
-                .add(key(RegisterBlocks.CALCITE_SLAB))
-                .add(key(RegisterBlocks.POLISHED_CALCITE_SLAB))
-                .add(key(RegisterBlocks.CALCITE_BRICKS_SLAB))
                 .add(key(RegisterBlocks.DRIPSTONE_SLAB))
                 .add(key(RegisterBlocks.POLISHED_DRIPSTONE_SLAB))
                 .add(key(RegisterBlocks.DRIPSTONE_BRICKS_SLAB))
@@ -242,9 +228,6 @@ public class VerseBlockTagsProvider extends FabricTagsProvider.BlockTagsProvider
                 .add(key(RegisterBlocks.PALE_OAK_MOSAIC_STAIRS))
                 .add(key(RegisterBlocks.POPLAR_MOSAIC_STAIRS))
                 .add(key(RegisterBlocks.WARPED_MOSAIC_STAIRS))
-                .add(key(RegisterBlocks.CALCITE_STAIRS))
-                .add(key(RegisterBlocks.POLISHED_CALCITE_STAIRS))
-                .add(key(RegisterBlocks.CALCITE_BRICKS_STAIRS))
                 .add(key(RegisterBlocks.DRIPSTONE_STAIRS))
                 .add(key(RegisterBlocks.POLISHED_DRIPSTONE_STAIRS))
                 .add(key(RegisterBlocks.DRIPSTONE_BRICKS_STAIRS))
@@ -262,9 +245,6 @@ public class VerseBlockTagsProvider extends FabricTagsProvider.BlockTagsProvider
                 .add(key(RegisterBlocks.AZALEA_WALL_SIGN));
 
         tag(BlockTags.WALLS)
-                .add(key(RegisterBlocks.CALCITE_WALL))
-                .add(key(RegisterBlocks.POLISHED_CALCITE_WALL))
-                .add(key(RegisterBlocks.CALCITE_BRICKS_WALL))
                 .add(key(RegisterBlocks.DRIPSTONE_WALL))
                 .add(key(RegisterBlocks.POLISHED_DRIPSTONE_WALL))
                 .add(key(RegisterBlocks.DRIPSTONE_BRICKS_WALL))
@@ -336,6 +316,10 @@ public class VerseBlockTagsProvider extends FabricTagsProvider.BlockTagsProvider
                 .add(key(Blocks.SCULK_SHRIEKER))
                 .add(key(Blocks.GRINDSTONE))
                 .add(key(Blocks.LODESTONE));
+
+        tag(BlockTags.CAULDRONS)
+                .add(key(RegisterBlocks.DYED_WATER_CAULDRON))
+                .add(key(RegisterBlocks.POTION_CAULDRON));
     }
 
     private static ResourceKey<Block> key(Block block) {

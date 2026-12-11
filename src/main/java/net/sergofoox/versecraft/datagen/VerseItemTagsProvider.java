@@ -90,9 +90,6 @@ public class VerseItemTagsProvider extends FabricTagsProvider.ItemTagsProvider {
                 .add(key(RegisterBlocks.PALE_OAK_MOSAIC_SLAB))
                 .add(key(RegisterBlocks.POPLAR_MOSAIC_SLAB))
                 .add(key(RegisterBlocks.WARPED_MOSAIC_SLAB))
-                .add(key(RegisterBlocks.CALCITE_SLAB))
-                .add(key(RegisterBlocks.POLISHED_CALCITE_SLAB))
-                .add(key(RegisterBlocks.CALCITE_BRICKS_SLAB))
                 .add(key(RegisterBlocks.DRIPSTONE_SLAB))
                 .add(key(RegisterBlocks.POLISHED_DRIPSTONE_SLAB))
                 .add(key(RegisterBlocks.DRIPSTONE_BRICKS_SLAB))
@@ -121,9 +118,6 @@ public class VerseItemTagsProvider extends FabricTagsProvider.ItemTagsProvider {
                 .add(key(RegisterBlocks.PALE_OAK_MOSAIC_STAIRS))
                 .add(key(RegisterBlocks.POPLAR_MOSAIC_STAIRS))
                 .add(key(RegisterBlocks.WARPED_MOSAIC_STAIRS))
-                .add(key(RegisterBlocks.CALCITE_STAIRS))
-                .add(key(RegisterBlocks.POLISHED_CALCITE_STAIRS))
-                .add(key(RegisterBlocks.CALCITE_BRICKS_STAIRS))
                 .add(key(RegisterBlocks.DRIPSTONE_STAIRS))
                 .add(key(RegisterBlocks.POLISHED_DRIPSTONE_STAIRS))
                 .add(key(RegisterBlocks.DRIPSTONE_BRICKS_STAIRS))
@@ -132,9 +126,6 @@ public class VerseItemTagsProvider extends FabricTagsProvider.ItemTagsProvider {
                 .add(key(RegisterBlocks.GRANITE_BRICKS_STAIRS));
 
         tag(BlockItemTags.WALLS.item())
-                .add(key(RegisterBlocks.CALCITE_WALL))
-                .add(key(RegisterBlocks.POLISHED_CALCITE_WALL))
-                .add(key(RegisterBlocks.CALCITE_BRICKS_WALL))
                 .add(key(RegisterBlocks.DRIPSTONE_WALL))
                 .add(key(RegisterBlocks.POLISHED_DRIPSTONE_WALL))
                 .add(key(RegisterBlocks.DRIPSTONE_BRICKS_WALL))
@@ -165,6 +156,9 @@ public class VerseItemTagsProvider extends FabricTagsProvider.ItemTagsProvider {
 
         tag(BlockItemTags.WOODEN_TRAPDOORS.item())
                 .add(key(RegisterBlocks.AZALEA_TRAPDOOR));
+
+        tag(BlockItemTags.WOODEN_SHELVES.item())
+                .add(key(RegisterBlocks.AZALEA_SHELF));
     }
 
     private static ResourceKey<Item> key(ItemLike item) {

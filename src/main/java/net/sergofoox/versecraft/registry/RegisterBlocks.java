@@ -4,7 +4,6 @@ import net.fabricmc.fabric.api.item.v1.BlockTransformerHelper;
 import net.fabricmc.fabric.api.item.v1.DefaultItemComponentEvents;
 import net.fabricmc.fabric.api.object.builder.v1.block.type.BlockSetTypeBuilder;
 import net.fabricmc.fabric.api.object.builder.v1.block.type.WoodTypeBuilder;
-import net.fabricmc.fabric.api.registry.FlammableBlockRegistry;
 import net.minecraft.core.Registry;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.core.registries.BuiltInRegistries;
@@ -19,6 +18,7 @@ import net.minecraft.world.item.component.CookingFuel;
 import net.minecraft.world.level.ItemLike;
 import net.minecraft.world.level.block.*;
 import net.minecraft.world.level.block.entity.BlockEntityTypes;
+import net.minecraft.world.level.block.sounds.BlockSoundSets;
 import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.block.state.properties.BlockSetType;
 import net.minecraft.world.level.block.state.properties.WoodType;
@@ -36,7 +36,6 @@ import net.minecraft.world.item.DyeColor;
 import java.util.EnumMap;
 import java.util.HashSet;
 import java.util.Map;
-import java.util.Properties;
 import java.util.Set;
 import java.util.function.Function;
 
@@ -45,53 +44,53 @@ public class RegisterBlocks {
     //Azalea
 
     public static final BlockSetType AZALEA_BLOCK_SET = BlockSetTypeBuilder.copyOf(BlockSetType.CHERRY)
-            .register(VerseCraft.id("azalea"));
+            .build();
 
     public static final WoodType AZALEA_WOOD_TYPE = WoodTypeBuilder.copyOf(WoodType.CHERRY)
-            .register(VerseCraft.id("azalea"), AZALEA_BLOCK_SET);
+            .build(VerseCraft.id("azalea"), AZALEA_BLOCK_SET);
 
     public static final Block AZALEA_LOG = register("azalea_log",
-            properties -> new RotatedPillarBlock(properties.strength(2.0f,2.0f).sound(SoundType.CHERRY_WOOD))
+            properties -> new RotatedPillarBlock(properties.strength(2.0f,2.0f).sound(BlockSoundSets.CHERRY_WOOD))
     );
     public static final Block STRIPPED_AZALEA_LOG = register("stripped_azalea_log",
-            properties -> new RotatedPillarBlock(properties.strength(2.0f,2.0f).sound(SoundType.CHERRY_WOOD))
+            properties -> new RotatedPillarBlock(properties.strength(2.0f,2.0f).sound(BlockSoundSets.CHERRY_WOOD))
     );
     public static final Block AZALEA_WOOD = register("azalea_wood",
-            properties -> new RotatedPillarBlock(properties.strength(2.0f,2.0f).sound(SoundType.CHERRY_WOOD))
+            properties -> new RotatedPillarBlock(properties.strength(2.0f,2.0f).sound(BlockSoundSets.CHERRY_WOOD))
     );
     public static final Block STRIPPED_AZALEA_WOOD = register("stripped_azalea_wood",
-            properties -> new RotatedPillarBlock(properties.strength(2.0f,2.0f).sound(SoundType.CHERRY_WOOD))
+            properties -> new RotatedPillarBlock(properties.strength(2.0f,2.0f).sound(BlockSoundSets.CHERRY_WOOD))
     );
 
     public static final Block AZALEA_PLANKS = register("azalea_planks",
-            properties -> new Block(properties.strength(2.0f, 3.0f).sound(SoundType.CHERRY_WOOD))
+            properties -> new Block(properties.strength(2.0f, 3.0f).sound(BlockSoundSets.CHERRY_WOOD))
     );
     public static final Block AZALEA_STAIRS = register("azalea_stairs",
-            properties -> new StairBlock(AZALEA_PLANKS.defaultBlockState(), properties.strength(2.0f, 3.0f).sound(SoundType.CHERRY_WOOD))
+            properties -> new StairBlock(AZALEA_PLANKS.defaultBlockState(), properties.strength(2.0f, 3.0f).sound(BlockSoundSets.CHERRY_WOOD))
     );
     public static final Block AZALEA_SLAB = register("azalea_slab",
-            properties -> new SlabBlock(properties.strength(2.0f, 3.0f).sound(SoundType.CHERRY_WOOD))
+            properties -> new SlabBlock(properties.strength(2.0f, 3.0f).sound(BlockSoundSets.CHERRY_WOOD))
     );
 
     public static final Block AZALEA_FENCE = register("azalea_fence",
-            properties -> new FenceBlock(properties.strength(2.0f, 3.0f).sound(SoundType.CHERRY_WOOD))
+            properties -> new FenceBlock(properties.strength(2.0f, 3.0f).sound(BlockSoundSets.CHERRY_WOOD))
     );
     public static final Block AZALEA_FENCE_GATE = register("azalea_fence_gate",
-            properties -> new FenceGateBlock(AZALEA_WOOD_TYPE, properties.strength(2.0f, 3.0f).sound(SoundType.CHERRY_WOOD))
+            properties -> new FenceGateBlock(AZALEA_WOOD_TYPE, properties.strength(2.0f, 3.0f).sound(BlockSoundSets.CHERRY_WOOD))
     );
 
     public static final Block AZALEA_DOOR = register("azalea_door",
-            properties -> new DoorBlock(AZALEA_BLOCK_SET, properties.strength(3.0f,3.0f).sound(SoundType.CHERRY_WOOD).noOcclusion())
+            properties -> new DoorBlock(AZALEA_BLOCK_SET, properties.strength(3.0f,3.0f).sound(BlockSoundSets.CHERRY_WOOD).noOcclusion())
     );
     public static final Block AZALEA_TRAPDOOR = register("azalea_trapdoor",
-            properties -> new TrapDoorBlock(AZALEA_BLOCK_SET, properties.strength(3.0f,3.0f).sound(SoundType.CHERRY_WOOD).noOcclusion())
+            properties -> new TrapDoorBlock(AZALEA_BLOCK_SET, properties.strength(3.0f,3.0f).sound(BlockSoundSets.CHERRY_WOOD).noOcclusion())
     );
 
     public static final Block AZALEA_BUTTON = register("azalea_button",
-            properties -> new ButtonBlock(AZALEA_BLOCK_SET, 30, properties.noCollision().strength(0.5f).sound(SoundType.CHERRY_WOOD))
+            properties -> new ButtonBlock(AZALEA_BLOCK_SET, 30, properties.noCollision().strength(0.5f).sound(BlockSoundSets.CHERRY_WOOD))
     );
     public static final Block AZALEA_PRESSURE_PLATE = register("azalea_pressure_plate",
-            properties -> new PressurePlateBlock(AZALEA_BLOCK_SET, properties.noCollision().strength(0.5f).sound(SoundType.CHERRY_WOOD))
+            properties -> new PressurePlateBlock(AZALEA_BLOCK_SET, properties.noCollision().strength(0.5f).sound(BlockSoundSets.CHERRY_WOOD))
     );
 
     public static final Block AZALEA_SHELF = register("azalea_shelf",
@@ -130,178 +129,176 @@ public class RegisterBlocks {
 
     public static final Block ACACIA_MOSAIC = register("acacia_mosaic",
             properties -> new Block(properties.strength(2f,3f)
-                    .sound(SoundType.WOOD)));
+                    .sound(BlockSoundSets.WOOD)));
 
     public static final Block ACACIA_MOSAIC_STAIRS = register("acacia_mosaic_stairs",
             properties -> new StairBlock(RegisterBlocks.ACACIA_MOSAIC.defaultBlockState(),
-                    properties.strength(2f,3f).sound(SoundType.WOOD)));
+                    properties.strength(2f,3f).sound(BlockSoundSets.WOOD)));
 
     public static final Block ACACIA_MOSAIC_SLAB = register("acacia_mosaic_slab",
-            properties -> new SlabBlock(properties.strength(2f,3f).sound(SoundType.WOOD)));
+            properties -> new SlabBlock(properties.strength(2f,3f).sound(BlockSoundSets.WOOD)));
 
     //Azalea Mosaic
 
     public static final Block AZALEA_MOSAIC = register("azalea_mosaic",
             properties -> new Block(properties.strength(2f,3f)
-                    .sound(SoundType.CHERRY_WOOD)));
+                    .sound(BlockSoundSets.CHERRY_WOOD)));
 
     public static final Block AZALEA_MOSAIC_STAIRS = register("azalea_mosaic_stairs",
             properties -> new StairBlock(RegisterBlocks.AZALEA_MOSAIC.defaultBlockState(),
-                    properties.strength(2f,3f).sound(SoundType.CHERRY_WOOD)));
+                    properties.strength(2f,3f).sound(BlockSoundSets.CHERRY_WOOD)));
 
     public static final Block AZALEA_MOSAIC_SLAB = register("azalea_mosaic_slab",
-            properties -> new SlabBlock(properties.strength(2f,3f).sound(SoundType.CHERRY_WOOD)));
+            properties -> new SlabBlock(properties.strength(2f,3f).sound(BlockSoundSets.CHERRY_WOOD)));
 
     //Birch Mosaic
 
     public static final Block BIRCH_MOSAIC = register("birch_mosaic",
             properties -> new Block(properties.strength(2f,3f)
-                    .sound(SoundType.WOOD)));
+                    .sound(BlockSoundSets.WOOD)));
 
     public static final Block BIRCH_MOSAIC_STAIRS = register("birch_mosaic_stairs",
             properties -> new StairBlock(RegisterBlocks.BIRCH_MOSAIC.defaultBlockState(),
-                    properties.strength(2f,3f).sound(SoundType.WOOD)));
+                    properties.strength(2f,3f).sound(BlockSoundSets.WOOD)));
 
     public static final Block BIRCH_MOSAIC_SLAB = register("birch_mosaic_slab",
-            properties -> new SlabBlock(properties.strength(2f,3f).sound(SoundType.WOOD)));
+            properties -> new SlabBlock(properties.strength(2f,3f).sound(BlockSoundSets.WOOD)));
 
     //Cherry Mosaic
 
     public static final Block CHERRY_MOSAIC = register("cherry_mosaic",
             properties -> new Block(properties.strength(2f,3f)
-                    .sound(SoundType.CHERRY_WOOD)));
+                    .sound(BlockSoundSets.CHERRY_WOOD)));
 
     public static final Block CHERRY_MOSAIC_STAIRS = register("cherry_mosaic_stairs",
             properties -> new StairBlock(RegisterBlocks.CHERRY_MOSAIC.defaultBlockState(),
-                    properties.strength(2f,3f).sound(SoundType.CHERRY_WOOD)));
+                    properties.strength(2f,3f).sound(BlockSoundSets.CHERRY_WOOD)));
 
     public static final Block CHERRY_MOSAIC_SLAB = register("cherry_mosaic_slab",
-            properties -> new SlabBlock(properties.strength(2f,3f).sound(SoundType.CHERRY_WOOD)));
+            properties -> new SlabBlock(properties.strength(2f,3f).sound(BlockSoundSets.CHERRY_WOOD)));
 
     //Crimson Mosaic
 
     public static final Block CRIMSON_MOSAIC = register("crimson_mosaic",
             properties -> new Block(properties.strength(2f,3f)
-                    .sound(SoundType.NETHER_WOOD)));
+                    .sound(BlockSoundSets.NETHER_WOOD)));
 
     public static final Block CRIMSON_MOSAIC_STAIRS = register("crimson_mosaic_stairs",
             properties -> new StairBlock(RegisterBlocks.CRIMSON_MOSAIC.defaultBlockState(),
-                    properties.strength(2f,3f).sound(SoundType.NETHER_WOOD)));
+                    properties.strength(2f,3f).sound(BlockSoundSets.NETHER_WOOD)));
 
     public static final Block CRIMSON_MOSAIC_SLAB = register("crimson_mosaic_slab",
-            properties -> new SlabBlock(properties.strength(2f,3f).sound(SoundType.NETHER_WOOD)));
+            properties -> new SlabBlock(properties.strength(2f,3f).sound(BlockSoundSets.NETHER_WOOD)));
 
     //Dark Oak Mosaic
 
     public static final Block DARK_OAK_MOSAIC = register("dark_oak_mosaic",
             properties -> new Block(properties.strength(2f,3f)
-                    .sound(SoundType.WOOD)));
+                    .sound(BlockSoundSets.WOOD)));
 
     public static final Block DARK_OAK_MOSAIC_STAIRS = register("dark_oak_mosaic_stairs",
             properties -> new StairBlock(RegisterBlocks.DARK_OAK_MOSAIC.defaultBlockState(),
-                    properties.strength(2f,3f).sound(SoundType.WOOD)));
+                    properties.strength(2f,3f).sound(BlockSoundSets.WOOD)));
 
     public static final Block DARK_OAK_MOSAIC_SLAB = register("dark_oak_mosaic_slab",
-            properties -> new SlabBlock(properties.strength(2f,3f).sound(SoundType.WOOD)));
+            properties -> new SlabBlock(properties.strength(2f,3f).sound(BlockSoundSets.WOOD)));
 
     //Jungle Mosaic
 
-    public static final Block CHISELED_JUNGLE_MOSAIC = null;
-
     public static final Block JUNGLE_MOSAIC = register("jungle_mosaic",
             properties -> new Block(properties.strength(2f,3f)
-                    .sound(SoundType.WOOD)));
+                    .sound(BlockSoundSets.WOOD)));
 
     public static final Block JUNGLE_MOSAIC_STAIRS = register("jungle_mosaic_stairs",
             properties -> new StairBlock(RegisterBlocks.JUNGLE_MOSAIC.defaultBlockState(),
-                    properties.strength(2f,3f).sound(SoundType.WOOD)));
+                    properties.strength(2f,3f).sound(BlockSoundSets.WOOD)));
 
     public static final Block JUNGLE_MOSAIC_SLAB = register("jungle_mosaic_slab",
-            properties -> new SlabBlock(properties.strength(2f,3f).sound(SoundType.WOOD)));
+            properties -> new SlabBlock(properties.strength(2f,3f).sound(BlockSoundSets.WOOD)));
 
     //Mangrove Mosaic
 
     public static final Block MANGROVE_MOSAIC = register("mangrove_mosaic",
             properties -> new Block(properties.strength(2f,3f)
-                    .sound(SoundType.WOOD)));
+                    .sound(BlockSoundSets.WOOD)));
 
     public static final Block MANGROVE_MOSAIC_STAIRS = register("mangrove_mosaic_stairs",
             properties -> new StairBlock(RegisterBlocks.MANGROVE_MOSAIC.defaultBlockState(),
-                    properties.strength(2f,3f).sound(SoundType.WOOD)));
+                    properties.strength(2f,3f).sound(BlockSoundSets.WOOD)));
 
     public static final Block MANGROVE_MOSAIC_SLAB = register("mangrove_mosaic_slab",
-            properties -> new SlabBlock(properties.strength(2f,3f).sound(SoundType.WOOD)));
+            properties -> new SlabBlock(properties.strength(2f,3f).sound(BlockSoundSets.WOOD)));
 
     //Oak Mosaic
 
     public static final Block OAK_MOSAIC = register("oak_mosaic",
             properties -> new Block(properties.strength(2f,3f)
-                    .sound(SoundType.WOOD)));
+                    .sound(BlockSoundSets.WOOD)));
 
     public static final Block OAK_MOSAIC_STAIRS = register("oak_mosaic_stairs",
             properties -> new StairBlock(RegisterBlocks.OAK_MOSAIC.defaultBlockState(),
-                    properties.strength(2f,3f).sound(SoundType.WOOD)));
+                    properties.strength(2f,3f).sound(BlockSoundSets.WOOD)));
 
     public static final Block OAK_MOSAIC_SLAB = register("oak_mosaic_slab",
-            properties -> new SlabBlock(properties.strength(2f,3f).sound(SoundType.WOOD)));
+            properties -> new SlabBlock(properties.strength(2f,3f).sound(BlockSoundSets.WOOD)));
 
     //Spruce Mosaic
 
     public static final Block SPRUCE_MOSAIC = register("spruce_mosaic",
             properties -> new Block(properties.strength(2f,3f)
-                    .sound(SoundType.WOOD)));
+                    .sound(BlockSoundSets.WOOD)));
 
     public static final Block SPRUCE_MOSAIC_STAIRS = register("spruce_mosaic_stairs",
             properties -> new StairBlock(RegisterBlocks.SPRUCE_MOSAIC.defaultBlockState(),
-                    properties.strength(2f,3f).sound(SoundType.WOOD)));
+                    properties.strength(2f,3f).sound(BlockSoundSets.WOOD)));
 
     public static final Block SPRUCE_MOSAIC_SLAB = register("spruce_mosaic_slab",
-            properties -> new SlabBlock(properties.strength(2f,3f).sound(SoundType.WOOD)));
+            properties -> new SlabBlock(properties.strength(2f,3f).sound(BlockSoundSets.WOOD)));
 
     //Pale Oak Mosaic
 
     public static final Block PALE_OAK_MOSAIC = register("pale_oak_mosaic",
             properties -> new Block(properties.strength(2f,3f)
-                    .sound(SoundType.WOOD)));
+                    .sound(BlockSoundSets.WOOD)));
 
     public static final Block PALE_OAK_MOSAIC_STAIRS = register("pale_oak_mosaic_stairs",
             properties -> new StairBlock(RegisterBlocks.PALE_OAK_MOSAIC.defaultBlockState(),
-                    properties.strength(2f,3f).sound(SoundType.WOOD)));
+                    properties.strength(2f,3f).sound(BlockSoundSets.WOOD)));
 
     public static final Block PALE_OAK_MOSAIC_SLAB = register("pale_oak_mosaic_slab",
-            properties -> new SlabBlock(properties.strength(2f,3f).sound(SoundType.WOOD)));
+            properties -> new SlabBlock(properties.strength(2f,3f).sound(BlockSoundSets.WOOD)));
 
     //Poplar Mosaic
 
     public static final Block POPLAR_MOSAIC = register("poplar_mosaic",
             properties -> new Block(properties.strength(2f,3f)
-                    .sound(SoundType.WOOD)));
+                    .sound(BlockSoundSets.WOOD)));
 
     public static final Block POPLAR_MOSAIC_STAIRS = register("poplar_mosaic_stairs",
-            properties -> new StairBlock(RegisterBlocks.PALE_OAK_MOSAIC.defaultBlockState(),
-                    properties.strength(2f,3f).sound(SoundType.WOOD)));
+            properties -> new StairBlock(RegisterBlocks.POPLAR_MOSAIC.defaultBlockState(),
+                    properties.strength(2f,3f).sound(BlockSoundSets.WOOD)));
 
     public static final Block POPLAR_MOSAIC_SLAB = register("poplar_mosaic_slab",
-            properties -> new SlabBlock(properties.strength(2f,3f).sound(SoundType.WOOD)));
+            properties -> new SlabBlock(properties.strength(2f,3f).sound(BlockSoundSets.WOOD)));
 
     //Warped Mosaic
 
     public static final Block WARPED_MOSAIC = register("warped_mosaic",
             properties -> new Block(properties.strength(2f,3f)
-                    .sound(SoundType.NETHER_WOOD)));
+                    .sound(BlockSoundSets.NETHER_WOOD)));
 
     public static final Block WARPED_MOSAIC_STAIRS = register("warped_mosaic_stairs",
             properties -> new StairBlock(RegisterBlocks.WARPED_MOSAIC.defaultBlockState(),
-                    properties.strength(2f,3f).sound(SoundType.NETHER_WOOD)));
+                    properties.strength(2f,3f).sound(BlockSoundSets.NETHER_WOOD)));
 
     public static final Block WARPED_MOSAIC_SLAB = register("warped_mosaic_slab",
-            properties -> new SlabBlock(properties.strength(2f,3f).sound(SoundType.NETHER_WOOD)));
+            properties -> new SlabBlock(properties.strength(2f,3f).sound(BlockSoundSets.NETHER_WOOD)));
 
     //Tuff
 
     public static final Block CRACKED_TUFF_BRICKS = register("cracked_tuff_bricks",
             properties -> new Block(properties.strength(1.5f,6f)
-                    .sound(SoundType.TUFF_BRICKS).requiresCorrectToolForDrops()));
+                    .sound(BlockSoundSets.TUFF_BRICKS).requiresCorrectToolForDrops()));
 
     public static final Map<DyeColor, Block> TUFF_GOLEM_STATUES = new EnumMap<>(DyeColor.class);
 
@@ -323,236 +320,192 @@ public class RegisterBlocks {
     public static final Block BLACK_TUFF_GOLEM_STATUE = registerTuffGolemStatue(DyeColor.BLACK);
 
     public static final Block TUFF_GOLEM_STATUE = register("tuff_golem_statue",
-            properties -> new TuffGolemStatueBlock(DyeColor.RED, properties.strength(1.5f, 6.0f).sound(SoundType.TUFF).noOcclusion().requiresCorrectToolForDrops())
+            properties -> new TuffGolemStatueBlock(DyeColor.RED, properties.strength(1.5f, 6.0f).sound(BlockSoundSets.TUFF).noOcclusion().requiresCorrectToolForDrops())
     );
 
     //Calcite
 
-    public static final Block CALCITE_STAIRS = register("calcite_stairs",
-            properties -> new StairBlock(Blocks.CALCITE.defaultBlockState(),
-                    properties.strength(0.75f,0.75f).sound(SoundType.CALCITE).requiresCorrectToolForDrops()));
-
-    public static final Block CALCITE_SLAB = register("calcite_slab",
-            properties -> new SlabBlock(properties.strength(0.75f,0.75f).sound(SoundType.CALCITE).requiresCorrectToolForDrops()));
-
-
-    public static final Block CALCITE_WALL = register("calcite_wall",
-            properties -> new WallBlock(properties.strength(0.75f,0.75f).sound(SoundType.CALCITE).requiresCorrectToolForDrops()));
-
-
     public static final Block CHISELED_CALCITE = register("chiseled_calcite",
-            properties -> new Block(properties.strength(0.75f,0.75f)
-                    .sound(SoundType.CALCITE).requiresCorrectToolForDrops()));
-
-    //Polished Calcite
-
-    public static final Block POLISHED_CALCITE = register("polished_calcite",
-            properties -> new Block(properties.strength(0.75f,0.75f)
-                    .sound(SoundType.CALCITE).requiresCorrectToolForDrops()));
-
-    public static final Block POLISHED_CALCITE_STAIRS = register("polished_calcite_stairs",
-            properties -> new StairBlock(RegisterBlocks.POLISHED_CALCITE.defaultBlockState(),
-                    properties.strength(0.75f,0.75f).sound(SoundType.CALCITE).requiresCorrectToolForDrops()));
-
-    public static final Block POLISHED_CALCITE_SLAB = register("polished_calcite_slab",
-            properties -> new SlabBlock(properties.strength(0.75f,0.75f).sound(SoundType.CALCITE).requiresCorrectToolForDrops()));
-
-    public static final Block POLISHED_CALCITE_WALL = register("polished_calcite_wall",
-            properties -> new WallBlock(properties.strength(0.75f,0.75f).sound(SoundType.CALCITE).requiresCorrectToolForDrops()));
-
-    //Calcite Bricks
-
-    public static final Block CALCITE_BRICKS = register("calcite_bricks",
-            properties -> new Block(properties.strength(0.75f,0.75f)
-                    .sound(SoundType.CALCITE).requiresCorrectToolForDrops()));
+            properties -> new Block(properties.strength(0.75f, 0.75f)
+                    .sound(BlockSoundSets.CALCITE).requiresCorrectToolForDrops()));
 
     public static final Block CRACKED_CALCITE_BRICKS = register("cracked_calcite_bricks",
-            properties -> new Block(properties.strength(0.75f,0.75f)
-                    .sound(SoundType.CALCITE).requiresCorrectToolForDrops()));
-
-    public static final Block CALCITE_BRICKS_STAIRS = register("calcite_bricks_stairs",
-            properties -> new StairBlock(RegisterBlocks.CALCITE_BRICKS.defaultBlockState(),
-                    properties.strength(0.75f,0.75f).sound(SoundType.CALCITE).requiresCorrectToolForDrops()));
-
-    public static final Block CALCITE_BRICKS_SLAB = register("calcite_bricks_slab",
-            properties -> new SlabBlock(properties.strength(0.75f,0.75f).sound(SoundType.CALCITE).requiresCorrectToolForDrops()));
-
-    public static final Block CALCITE_BRICKS_WALL = register("calcite_bricks_wall",
-            properties -> new WallBlock(properties.strength(0.75f,0.75f).sound(SoundType.CALCITE).requiresCorrectToolForDrops()));
+            properties -> new Block(properties.strength(0.75f, 0.75f)
+                    .sound(BlockSoundSets.CALCITE).requiresCorrectToolForDrops()));
 
     public static final Block CHISELED_CALCITE_BRICKS = register("chiseled_calcite_bricks",
-            properties -> new Block(properties.strength(0.75f,0.75f)
-                    .sound(SoundType.CALCITE).requiresCorrectToolForDrops()));
+            properties -> new Block(properties.strength(0.75f, 0.75f)
+                    .sound(BlockSoundSets.CALCITE).requiresCorrectToolForDrops()));
 
     //Dripstone
 
     public static final Block DRIPSTONE_STAIRS = register("dripstone_stairs",
             properties -> new StairBlock(Blocks.DRIPSTONE_BLOCK.defaultBlockState(),
-                    properties.strength(1.5f,1f).sound(SoundType.DRIPSTONE_BLOCK).requiresCorrectToolForDrops()));
+                    properties.strength(1.5f,1f).sound(BlockSoundSets.DRIPSTONE_BLOCK).requiresCorrectToolForDrops()));
 
     public static final Block DRIPSTONE_SLAB = register("dripstone_slab",
-            properties -> new SlabBlock(properties.strength(1.5f,1f).sound(SoundType.DRIPSTONE_BLOCK).requiresCorrectToolForDrops()));
+            properties -> new SlabBlock(properties.strength(1.5f,1f).sound(BlockSoundSets.DRIPSTONE_BLOCK).requiresCorrectToolForDrops()));
 
     public static final Block DRIPSTONE_WALL = register("dripstone_wall",
-            properties -> new WallBlock(properties.strength(1.5f,1f).sound(SoundType.DRIPSTONE_BLOCK).requiresCorrectToolForDrops()));
+            properties -> new WallBlock(properties.strength(1.5f,1f).sound(BlockSoundSets.DRIPSTONE_BLOCK).requiresCorrectToolForDrops()));
 
     public static final Block CHISELED_DRIPSTONE = register("chiseled_dripstone",
             properties -> new Block(properties.strength(1.5f,1f)
-                    .sound(SoundType.DRIPSTONE_BLOCK).requiresCorrectToolForDrops()));
+                    .sound(BlockSoundSets.DRIPSTONE_BLOCK).requiresCorrectToolForDrops()));
 
     //Polished Dripstone
 
     public static final Block POLISHED_DRIPSTONE = register("polished_dripstone",
             properties -> new Block(properties.strength(1.5f,1f)
-                    .sound(SoundType.DRIPSTONE_BLOCK).requiresCorrectToolForDrops()));
+                    .sound(BlockSoundSets.DRIPSTONE_BLOCK).requiresCorrectToolForDrops()));
 
     public static final Block POLISHED_DRIPSTONE_STAIRS = register("polished_dripstone_stairs",
             properties -> new StairBlock(RegisterBlocks.POLISHED_DRIPSTONE.defaultBlockState(),
-                    properties.strength(1.5f,1f).sound(SoundType.DRIPSTONE_BLOCK).requiresCorrectToolForDrops()));
+                    properties.strength(1.5f,1f).sound(BlockSoundSets.DRIPSTONE_BLOCK).requiresCorrectToolForDrops()));
 
     public static final Block POLISHED_DRIPSTONE_SLAB = register("polished_dripstone_slab",
-            properties -> new SlabBlock(properties.strength(1.5f,1f).sound(SoundType.DRIPSTONE_BLOCK).requiresCorrectToolForDrops()));
+            properties -> new SlabBlock(properties.strength(1.5f,1f).sound(BlockSoundSets.DRIPSTONE_BLOCK).requiresCorrectToolForDrops()));
 
     public static final Block POLISHED_DRIPSTONE_WALL = register("polished_dripstone_wall",
-            properties -> new WallBlock(properties.strength(1.5f,1f).sound(SoundType.DRIPSTONE_BLOCK).requiresCorrectToolForDrops()));
+            properties -> new WallBlock(properties.strength(1.5f,1f).sound(BlockSoundSets.DRIPSTONE_BLOCK).requiresCorrectToolForDrops()));
 
     //Dripstone Bricks
 
     public static final Block DRIPSTONE_BRICKS = register("dripstone_bricks",
             properties -> new Block(properties.strength(1.5f,1f)
-                    .sound(SoundType.DRIPSTONE_BLOCK).requiresCorrectToolForDrops()));
+                    .sound(BlockSoundSets.DRIPSTONE_BLOCK).requiresCorrectToolForDrops()));
 
     public static final Block CRACKED_DRIPSTONE_BRICKS = register("cracked_dripstone_bricks",
             properties -> new Block(properties.strength(1.5f,1f)
-                    .sound(SoundType.DRIPSTONE_BLOCK).requiresCorrectToolForDrops()));
+                    .sound(BlockSoundSets.DRIPSTONE_BLOCK).requiresCorrectToolForDrops()));
 
     public static final Block DRIPSTONE_BRICKS_STAIRS = register("dripstone_bricks_stairs",
             properties -> new StairBlock(RegisterBlocks.DRIPSTONE_BRICKS.defaultBlockState(),
-                    properties.strength(1.5f,1f).sound(SoundType.DRIPSTONE_BLOCK).requiresCorrectToolForDrops()));
+                    properties.strength(1.5f,1f).sound(BlockSoundSets.DRIPSTONE_BLOCK).requiresCorrectToolForDrops()));
 
     public static final Block DRIPSTONE_BRICKS_SLAB = register("dripstone_bricks_slab",
-            properties -> new SlabBlock(properties.strength(1.5f,1f).sound(SoundType.DRIPSTONE_BLOCK).requiresCorrectToolForDrops()));
+            properties -> new SlabBlock(properties.strength(1.5f,1f).sound(BlockSoundSets.DRIPSTONE_BLOCK).requiresCorrectToolForDrops()));
 
     public static final Block DRIPSTONE_BRICKS_WALL = register("dripstone_bricks_wall",
-            properties -> new WallBlock(properties.strength(1.5f,1f).sound(SoundType.DRIPSTONE_BLOCK).requiresCorrectToolForDrops()));
+            properties -> new WallBlock(properties.strength(1.5f,1f).sound(BlockSoundSets.DRIPSTONE_BLOCK).requiresCorrectToolForDrops()));
 
     public static final Block CHISELED_DRIPSTONE_BRICKS = register("chiseled_dripstone_bricks",
             properties -> new Block(properties.strength(1.5f,1f)
-                    .sound(SoundType.DRIPSTONE_BLOCK).requiresCorrectToolForDrops()));
+                    .sound(BlockSoundSets.DRIPSTONE_BLOCK).requiresCorrectToolForDrops()));
 
     //Diorite
 
     public static final Block CHISELED_DIORITE = register("chiseled_diorite",
             properties -> new Block(properties.strength(1.5f,6f)
-                    .sound(SoundType.STONE).requiresCorrectToolForDrops()));
+                    .sound(BlockSoundSets.STONE).requiresCorrectToolForDrops()));
 
     public static final Block POLISHED_DIORITE_WALL = register("polished_diorite_wall",
-            properties -> new WallBlock(properties.strength(1.5f,6f).sound(SoundType.STONE).requiresCorrectToolForDrops()));
+            properties -> new WallBlock(properties.strength(1.5f,6f).sound(BlockSoundSets.STONE).requiresCorrectToolForDrops()));
 
     public static final Block DIORITE_BRICKS = register("diorite_bricks",
             properties -> new Block(properties.strength(1.5f,6f)
-                    .sound(SoundType.STONE).requiresCorrectToolForDrops()));
+                    .sound(BlockSoundSets.STONE).requiresCorrectToolForDrops()));
 
     public static final Block CRACKED_DIORITE_BRICKS = register("cracked_diorite_bricks",
             properties -> new Block(properties.strength(1.5f,6f)
-                    .sound(SoundType.STONE).requiresCorrectToolForDrops()));
+                    .sound(BlockSoundSets.STONE).requiresCorrectToolForDrops()));
 
     public static final Block DIORITE_BRICKS_STAIRS = register("diorite_bricks_stairs",
             properties -> new StairBlock(RegisterBlocks.DIORITE_BRICKS.defaultBlockState(),
-                    properties.strength(1.5f,6f).sound(SoundType.STONE).requiresCorrectToolForDrops()));
+                    properties.strength(1.5f,6f).sound(BlockSoundSets.STONE).requiresCorrectToolForDrops()));
 
     public static final Block DIORITE_BRICKS_SLAB = register("diorite_bricks_slab",
-            properties -> new SlabBlock(properties.strength(1.5f,6f).sound(SoundType.STONE).requiresCorrectToolForDrops()));
+            properties -> new SlabBlock(properties.strength(1.5f,6f).sound(BlockSoundSets.STONE).requiresCorrectToolForDrops()));
 
     public static final Block DIORITE_BRICKS_WALL = register("diorite_bricks_wall",
-            properties -> new WallBlock(properties.strength(1.5f,6f).sound(SoundType.STONE).requiresCorrectToolForDrops()));
+            properties -> new WallBlock(properties.strength(1.5f,6f).sound(BlockSoundSets.STONE).requiresCorrectToolForDrops()));
 
     public static final Block CHISELED_DIORITE_BRICKS = register("chiseled_diorite_bricks",
             properties -> new Block(properties.strength(1.5f,6f)
-                    .sound(SoundType.STONE).requiresCorrectToolForDrops()));
+                    .sound(BlockSoundSets.STONE).requiresCorrectToolForDrops()));
 
     //Andesite
 
     public static final Block CHISELED_ANDESITE = register("chiseled_andesite",
             properties -> new Block(properties.strength(1.5f,6f)
-                    .sound(SoundType.STONE).requiresCorrectToolForDrops()));
+                    .sound(BlockSoundSets.STONE).requiresCorrectToolForDrops()));
 
     public static final Block POLISHED_ANDESITE_WALL = register("polished_andesite_wall",
-            properties -> new WallBlock(properties.strength(1.5f,6f).sound(SoundType.STONE).requiresCorrectToolForDrops()));
+            properties -> new WallBlock(properties.strength(1.5f,6f).sound(BlockSoundSets.STONE).requiresCorrectToolForDrops()));
 
     public static final Block ANDESITE_BRICKS = register("andesite_bricks",
             properties -> new Block(properties.strength(1.5f,6f)
-                    .sound(SoundType.STONE).requiresCorrectToolForDrops()));
+                    .sound(BlockSoundSets.STONE).requiresCorrectToolForDrops()));
 
     public static final Block CRACKED_ANDESITE_BRICKS = register("cracked_andesite_bricks",
             properties -> new Block(properties.strength(1.5f,6f)
-                    .sound(SoundType.STONE).requiresCorrectToolForDrops()));
+                    .sound(BlockSoundSets.STONE).requiresCorrectToolForDrops()));
 
     public static final Block ANDESITE_BRICKS_STAIRS = register("andesite_bricks_stairs",
             properties -> new StairBlock(RegisterBlocks.ANDESITE_BRICKS.defaultBlockState(),
-                    properties.strength(1.5f,6f).sound(SoundType.STONE).requiresCorrectToolForDrops()));
+                    properties.strength(1.5f,6f).sound(BlockSoundSets.STONE).requiresCorrectToolForDrops()));
 
     public static final Block ANDESITE_BRICKS_SLAB = register("andesite_bricks_slab",
-            properties -> new SlabBlock(properties.strength(1.5f,6f).sound(SoundType.STONE).requiresCorrectToolForDrops()));
+            properties -> new SlabBlock(properties.strength(1.5f,6f).sound(BlockSoundSets.STONE).requiresCorrectToolForDrops()));
 
     public static final Block ANDESITE_BRICKS_WALL = register("andesite_bricks_wall",
-            properties -> new WallBlock(properties.strength(1.5f,6f).sound(SoundType.STONE).requiresCorrectToolForDrops()));
+            properties -> new WallBlock(properties.strength(1.5f,6f).sound(BlockSoundSets.STONE).requiresCorrectToolForDrops()));
 
     public static final Block CHISELED_ANDESITE_BRICKS = register("chiseled_andesite_bricks",
             properties -> new Block(properties.strength(1.5f,6f)
-                    .sound(SoundType.STONE).requiresCorrectToolForDrops()));
+                    .sound(BlockSoundSets.STONE).requiresCorrectToolForDrops()));
 
     //Granite
 
     public static final Block CHISELED_GRANITE = register("chiseled_granite",
             properties -> new Block(properties.strength(1.5f,6f)
-                    .sound(SoundType.STONE).requiresCorrectToolForDrops()));
+                    .sound(BlockSoundSets.STONE).requiresCorrectToolForDrops()));
 
     public static final Block POLISHED_GRANITE_WALL = register("polished_granite_wall",
-            properties -> new WallBlock(properties.strength(1.5f,6f).sound(SoundType.STONE).requiresCorrectToolForDrops()));
+            properties -> new WallBlock(properties.strength(1.5f,6f).sound(BlockSoundSets.STONE).requiresCorrectToolForDrops()));
 
     public static final Block GRANITE_BRICKS = register("granite_bricks",
             properties -> new Block(properties.strength(1.5f,6f)
-                    .sound(SoundType.STONE).requiresCorrectToolForDrops()));
+                    .sound(BlockSoundSets.STONE).requiresCorrectToolForDrops()));
 
     public static final Block CRACKED_GRANITE_BRICKS = register("cracked_granite_bricks",
             properties -> new Block(properties.strength(1.5f,6f)
-                    .sound(SoundType.STONE).requiresCorrectToolForDrops()));
+                    .sound(BlockSoundSets.STONE).requiresCorrectToolForDrops()));
 
     public static final Block GRANITE_BRICKS_STAIRS = register("granite_bricks_stairs",
             properties -> new StairBlock(RegisterBlocks.GRANITE_BRICKS.defaultBlockState(),
-                    properties.strength(1.5f,6f).sound(SoundType.STONE).requiresCorrectToolForDrops()));
+                    properties.strength(1.5f,6f).sound(BlockSoundSets.STONE).requiresCorrectToolForDrops()));
 
     public static final Block GRANITE_BRICKS_SLAB = register("granite_bricks_slab",
-            properties -> new SlabBlock(properties.strength(1.5f,6f).sound(SoundType.STONE).requiresCorrectToolForDrops()));
+            properties -> new SlabBlock(properties.strength(1.5f,6f).sound(BlockSoundSets.STONE).requiresCorrectToolForDrops()));
 
     public static final Block GRANITE_BRICKS_WALL = register("granite_bricks_wall",
-            properties -> new WallBlock(properties.strength(1.5f,6f).sound(SoundType.STONE).requiresCorrectToolForDrops()));
+            properties -> new WallBlock(properties.strength(1.5f,6f).sound(BlockSoundSets.STONE).requiresCorrectToolForDrops()));
 
     public static final Block CHISELED_GRANITE_BRICKS = register("chiseled_granite_bricks",
             properties -> new Block(properties.strength(1.5f,6f)
-                    .sound(SoundType.STONE).requiresCorrectToolForDrops()));
+                    .sound(BlockSoundSets.STONE).requiresCorrectToolForDrops()));
 
     public static final Block COPPER_CAMPFIRE = register("copper_campfire",
-            properties -> new CampfireBlock(false, 1, properties.strength(2.0f,2.0f).sound(SoundType.WOOD).noOcclusion().lightLevel(state -> state.getValue(CampfireBlock.LIT) ? 15 : 0))
+            properties -> new CampfireBlock(false, 1, properties.strength(2.0f,2.0f).sound(BlockSoundSets.WOOD).noOcclusion().lightLevel(state -> state.getValue(CampfireBlock.LIT) ? 15 : 0))
     );
 
     public static final Block SOUL_JACK_O_LANTERN = register("soul_jack_o_lantern",
-            p -> new CarvedPumpkinBlock(p.strength(1.0F).sound(SoundType.WOOD).mapColor(MapColor.COLOR_ORANGE).lightLevel(state -> 10))
+            p -> new CarvedPumpkinBlock(p.strength(1.0F).sound(BlockSoundSets.WOOD).mapColor(MapColor.COLOR_ORANGE).lightLevel(state -> 10))
     );
     public static final Block COPPER_JACK_O_LANTERN = register("copper_jack_o_lantern",
-            p -> new CarvedPumpkinBlock(p.strength(1.0F).sound(SoundType.WOOD).mapColor(MapColor.COLOR_ORANGE).lightLevel(state -> 15))
+            p -> new CarvedPumpkinBlock(p.strength(1.0F).sound(BlockSoundSets.WOOD).mapColor(MapColor.COLOR_ORANGE).lightLevel(state -> 15))
     );
 
     //Plants
 
     public static final Block BLUE_ROSE = register("blue_rose",
-            properties -> new FlowerBlock(MobEffects.SATURATION, 0.0F, properties),
+            properties -> new FlowerBlock(MobEffects.RESISTANCE, 4.0F, properties),
             BlockBehaviour.Properties.of()
                     .mapColor(MapColor.PLANT)
                     .noCollision()
                     .instabreak()
-                    .sound(SoundType.GRASS)
+                    .sound(BlockSoundSets.GRASS)
                     .offsetType(BlockBehaviour.OffsetType.XZ)
                     .pushReaction(PushReaction.POPPED)
     );
@@ -562,7 +515,7 @@ public class RegisterBlocks {
                     .mapColor(MapColor.PLANT)
                     .randomTicks()
                     .instabreak()
-                    .sound(SoundType.CROP)
+                    .sound(BlockSoundSets.CROP)
                     .pushReaction(PushReaction.POPPED))
     );
 
@@ -572,43 +525,43 @@ public class RegisterBlocks {
     );
 
     public static final Block ICEFLOWER = register("iceflower",
-            properties -> new FlowerBlock(MobEffects.SATURATION, 0.0F, properties),
+            properties -> new FlowerBlock(MobEffects.FREEZING, 9.0F, properties),
             BlockBehaviour.Properties.of()
                     .mapColor(MapColor.PLANT)
                     .noCollision()
                     .instabreak()
-                    .sound(SoundType.GRASS)
+                    .sound(BlockSoundSets.GRASS)
                     .offsetType(BlockBehaviour.OffsetType.XZ)
                     .pushReaction(PushReaction.POPPED)
     );
 
-    public static final Block ICEFLOWER_CROP = register("iceflower_crop",
+    public static final Block ICEFLOWER_CROP = registerBlockWithoutBlockItem("iceflower_crop",
             IceflowerCropBlock::new,
             BlockBehaviour.Properties.of()
                     .mapColor(MapColor.PLANT)
                     .randomTicks()
                     .instabreak()
-                    .sound(SoundType.CROP)
+                    .sound(BlockSoundSets.CROP)
                     .pushReaction(PushReaction.POPPED)
     );
 
-    public static final Block POTTED_ICEFLOWER = register("potted_iceflower",
+    public static final Block POTTED_ICEFLOWER = registerBlockWithoutBlockItem("potted_iceflower",
             properties -> new FlowerPotBlock(ICEFLOWER, properties),
             Blocks.flowerPotProperties()
     );
 
     public static final Block POP_FLOWER = register("pop_flower",
-            properties -> new FlowerBlock(MobEffects.SATURATION, 0.0F, properties),
+            properties -> new FlowerBlock(MobEffects.JUMP_BOOST, 5.0F, properties),
             BlockBehaviour.Properties.of()
                     .mapColor(MapColor.PLANT)
                     .noCollision()
                     .instabreak()
-                    .sound(SoundType.GRASS)
+                    .sound(BlockSoundSets.GRASS)
                     .offsetType(BlockBehaviour.OffsetType.XZ)
                     .pushReaction(PushReaction.POPPED)
     );
 
-    public static final Block POTTED_POP_FLOWER = register("potted_pop_flower",
+    public static final Block POTTED_POP_FLOWER = registerBlockWithoutBlockItem("potted_pop_flower",
             properties -> new FlowerPotBlock(POP_FLOWER, properties),
             Blocks.flowerPotProperties()
     );
@@ -619,7 +572,7 @@ public class RegisterBlocks {
                     .mapColor(MapColor.PLANT)
                     .noCollision()
                     .instabreak()
-                    .sound(SoundType.GRASS)
+                    .sound(BlockSoundSets.GRASS)
                     .offsetType(BlockBehaviour.OffsetType.XZ)
                     .pushReaction(PushReaction.POPPED)
     );
@@ -633,7 +586,7 @@ public class RegisterBlocks {
             FireflyBushBlock::new,
             BlockBehaviour.Properties.ofFullCopy(Blocks.FIREFLY_BUSH)
                     .mapColor(MapColor.COLOR_YELLOW)
-                    .sound(SoundType.FUNGUS)
+                    .sound(BlockSoundSets.FUNGUS)
                     .offsetType(BlockBehaviour.OffsetType.XZ)
                     .lightLevel(state -> 6)
     );
@@ -645,7 +598,7 @@ public class RegisterBlocks {
                     .replaceable()
                     .noOcclusion()
                     .instabreak()
-                    .sound(SoundType.GRASS)
+                    .sound(BlockSoundSets.GRASS)
                     .ignitedByLava()
                     .offsetType(BlockBehaviour.OffsetType.XZ)
                     .pushReaction(PushReaction.POPPED)
@@ -658,7 +611,7 @@ public class RegisterBlocks {
                     .replaceable()
                     .noOcclusion()
                     .instabreak()
-                    .sound(SoundType.GRASS)
+                    .sound(BlockSoundSets.GRASS)
                     .ignitedByLava()
                     .offsetType(BlockBehaviour.OffsetType.XZ)
                     .pushReaction(PushReaction.POPPED)
@@ -739,63 +692,63 @@ public class RegisterBlocks {
 
     private static void registerFlammability() {
 
-        FlammableBlockRegistry fireRegistry = FlammableBlockRegistry.getDefaultInstance();
+        FireBlock fire = (FireBlock) Blocks.FIRE;
 
         //Azalea
-        fireRegistry.add(AZALEA_LOG, 5, 5);
-        fireRegistry.add(STRIPPED_AZALEA_LOG, 5, 5);
-        fireRegistry.add(AZALEA_WOOD, 5, 5);
-        fireRegistry.add(STRIPPED_AZALEA_WOOD, 5, 5);
-        fireRegistry.add(AZALEA_PLANKS, 5, 20);
-        fireRegistry.add(AZALEA_STAIRS, 5, 20);
-        fireRegistry.add(AZALEA_SLAB, 5, 20);
+        fire.setFlammable(AZALEA_LOG, 5, 5);
+        fire.setFlammable(STRIPPED_AZALEA_LOG, 5, 5);
+        fire.setFlammable(AZALEA_WOOD, 5, 5);
+        fire.setFlammable(STRIPPED_AZALEA_WOOD, 5, 5);
+        fire.setFlammable(AZALEA_PLANKS, 5, 20);
+        fire.setFlammable(AZALEA_STAIRS, 5, 20);
+        fire.setFlammable(AZALEA_SLAB, 5, 20);
 
-        fireRegistry.add(AZALEA_MOSAIC, 5, 20);
-        fireRegistry.add(AZALEA_MOSAIC_STAIRS, 5, 20);
-        fireRegistry.add(AZALEA_MOSAIC_SLAB, 5, 20);
+        fire.setFlammable(AZALEA_MOSAIC, 5, 20);
+        fire.setFlammable(AZALEA_MOSAIC_STAIRS, 5, 20);
+        fire.setFlammable(AZALEA_MOSAIC_SLAB, 5, 20);
 
-        fireRegistry.add(ACACIA_MOSAIC, 5, 20);
-        fireRegistry.add(ACACIA_MOSAIC_STAIRS, 5, 20);
-        fireRegistry.add(ACACIA_MOSAIC_SLAB, 5, 20);
+        fire.setFlammable(ACACIA_MOSAIC, 5, 20);
+        fire.setFlammable(ACACIA_MOSAIC_STAIRS, 5, 20);
+        fire.setFlammable(ACACIA_MOSAIC_SLAB, 5, 20);
 
-        fireRegistry.add(BIRCH_MOSAIC, 5, 20);
-        fireRegistry.add(BIRCH_MOSAIC_STAIRS, 5, 20);
-        fireRegistry.add(BIRCH_MOSAIC_SLAB, 5, 20);
+        fire.setFlammable(BIRCH_MOSAIC, 5, 20);
+        fire.setFlammable(BIRCH_MOSAIC_STAIRS, 5, 20);
+        fire.setFlammable(BIRCH_MOSAIC_SLAB, 5, 20);
 
-        fireRegistry.add(CHERRY_MOSAIC, 5, 20);
-        fireRegistry.add(CHERRY_MOSAIC_STAIRS, 5, 20);
-        fireRegistry.add(CHERRY_MOSAIC_SLAB, 5, 20);
+        fire.setFlammable(CHERRY_MOSAIC, 5, 20);
+        fire.setFlammable(CHERRY_MOSAIC_STAIRS, 5, 20);
+        fire.setFlammable(CHERRY_MOSAIC_SLAB, 5, 20);
 
-        fireRegistry.add(DARK_OAK_MOSAIC, 5, 20);
-        fireRegistry.add(DARK_OAK_MOSAIC_STAIRS, 5, 20);
-        fireRegistry.add(DARK_OAK_MOSAIC_SLAB, 5, 20);
+        fire.setFlammable(DARK_OAK_MOSAIC, 5, 20);
+        fire.setFlammable(DARK_OAK_MOSAIC_STAIRS, 5, 20);
+        fire.setFlammable(DARK_OAK_MOSAIC_SLAB, 5, 20);
 
-        fireRegistry.add(JUNGLE_MOSAIC, 5, 20);
-        fireRegistry.add(JUNGLE_MOSAIC_STAIRS, 5, 20);
-        fireRegistry.add(JUNGLE_MOSAIC_SLAB, 5, 20);
+        fire.setFlammable(JUNGLE_MOSAIC, 5, 20);
+        fire.setFlammable(JUNGLE_MOSAIC_STAIRS, 5, 20);
+        fire.setFlammable(JUNGLE_MOSAIC_SLAB, 5, 20);
 
-        fireRegistry.add(MANGROVE_MOSAIC, 5, 20);
-        fireRegistry.add(MANGROVE_MOSAIC_STAIRS, 5, 20);
-        fireRegistry.add(MANGROVE_MOSAIC_SLAB, 5, 20);
+        fire.setFlammable(MANGROVE_MOSAIC, 5, 20);
+        fire.setFlammable(MANGROVE_MOSAIC_STAIRS, 5, 20);
+        fire.setFlammable(MANGROVE_MOSAIC_SLAB, 5, 20);
 
-        fireRegistry.add(OAK_MOSAIC, 5, 20);
-        fireRegistry.add(OAK_MOSAIC_STAIRS, 5, 20);
-        fireRegistry.add(OAK_MOSAIC_SLAB, 5, 20);
+        fire.setFlammable(OAK_MOSAIC, 5, 20);
+        fire.setFlammable(OAK_MOSAIC_STAIRS, 5, 20);
+        fire.setFlammable(OAK_MOSAIC_SLAB, 5, 20);
 
-        fireRegistry.add(SPRUCE_MOSAIC, 5, 20);
-        fireRegistry.add(SPRUCE_MOSAIC_STAIRS, 5, 20);
-        fireRegistry.add(SPRUCE_MOSAIC_SLAB, 5, 20);
+        fire.setFlammable(SPRUCE_MOSAIC, 5, 20);
+        fire.setFlammable(SPRUCE_MOSAIC_STAIRS, 5, 20);
+        fire.setFlammable(SPRUCE_MOSAIC_SLAB, 5, 20);
 
-        fireRegistry.add(PALE_OAK_MOSAIC, 5, 20);
-        fireRegistry.add(PALE_OAK_MOSAIC_STAIRS, 5, 20);
-        fireRegistry.add(PALE_OAK_MOSAIC_SLAB, 5, 20);
+        fire.setFlammable(PALE_OAK_MOSAIC, 5, 20);
+        fire.setFlammable(PALE_OAK_MOSAIC_STAIRS, 5, 20);
+        fire.setFlammable(PALE_OAK_MOSAIC_SLAB, 5, 20);
 
-        fireRegistry.add(RegisterBlocks.ICEFLOWER, 100, 60);
-        fireRegistry.add(RegisterBlocks.BLUE_ROSE, 100, 60);
-        fireRegistry.add(RegisterBlocks.TALL_MYCELIUM_GRASS, 100, 60);
-        fireRegistry.add(RegisterBlocks.SHORT_MYCELIUM_GRASS, 100, 60);
-        fireRegistry.add(RegisterBlocks.POP_FLOWER, 100, 60);
-        fireRegistry.add(RegisterBlocks.BUTTERCUP, 100, 60);
+        fire.setFlammable(RegisterBlocks.ICEFLOWER, 100, 60);
+        fire.setFlammable(RegisterBlocks.BLUE_ROSE, 100, 60);
+        fire.setFlammable(RegisterBlocks.TALL_MYCELIUM_GRASS, 100, 60);
+        fire.setFlammable(RegisterBlocks.SHORT_MYCELIUM_GRASS, 100, 60);
+        fire.setFlammable(RegisterBlocks.POP_FLOWER, 100, 60);
+        fire.setFlammable(RegisterBlocks.BUTTERCUP, 100, 60);
     }
 
     private static void registerComposting() {
@@ -821,7 +774,7 @@ public class RegisterBlocks {
 
     private static Block registerTuffGolemStatue(DyeColor color) {
         Block block = register(color.getName() + "_tuff_golem_statue",
-                properties -> new TuffGolemStatueBlock(color, properties.strength(1.5f, 6.0f).sound(SoundType.TUFF).noOcclusion().requiresCorrectToolForDrops())
+                properties -> new TuffGolemStatueBlock(color, properties.strength(1.5f, 6.0f).sound(BlockSoundSets.TUFF).noOcclusion().requiresCorrectToolForDrops())
         );
         TUFF_GOLEM_STATUES.put(color, block);
         return block;
@@ -884,15 +837,15 @@ public class RegisterBlocks {
     private static void addCompostable(ItemLike itemConvertible, float chance) {
         ResourceKey<ContextIntProvider> providerKey;
         if (chance <= 0.35f) {
-            providerKey = ContextIntProviders.COMPOSTABLE_LOW;          // 30%
+            providerKey = ContextIntProviders.COMPOSTABLE_LOW;
         } else if (chance <= 0.55f) {
-            providerKey = ContextIntProviders.COMPOSTABLE_LOW_MEDIUM;   // 50%
+            providerKey = ContextIntProviders.COMPOSTABLE_LOW_MEDIUM;
         } else if (chance <= 0.75f) {
-            providerKey = ContextIntProviders.COMPOSTABLE_MEDIUM;       // 65%
+            providerKey = ContextIntProviders.COMPOSTABLE_MEDIUM;
         } else if (chance <= 0.90f) {
-            providerKey = ContextIntProviders.COMPOSTABLE_MEDIUM_HIGH;  // 85%
+            providerKey = ContextIntProviders.COMPOSTABLE_MEDIUM_HIGH;
         } else {
-            providerKey = ContextIntProviders.COMPOSTABLE_ALWAYS_ADD_ONE; // 100%
+            providerKey = ContextIntProviders.COMPOSTABLE_ALWAYS_ADD_ONE;
         }
 
         Item item = itemConvertible.asItem();
@@ -918,5 +871,29 @@ public class RegisterBlocks {
         registerFuels();
         registerFlammability();
         registerComposting();
+        registerCalciteAliases();
+    }
+
+    private static void registerCalciteAliases() {
+        registerVanillaBlockAlias("calcite_stairs", "calcite_stairs");
+        registerVanillaBlockAlias("calcite_slab", "calcite_slab");
+        registerVanillaBlockAlias("calcite_wall", "calcite_wall");
+
+        registerVanillaBlockAlias("polished_calcite", "polished_calcite");
+        registerVanillaBlockAlias("polished_calcite_stairs", "polished_calcite_stairs");
+        registerVanillaBlockAlias("polished_calcite_slab", "polished_calcite_slab");
+        registerVanillaBlockAlias("polished_calcite_wall", "polished_calcite_wall");
+
+        registerVanillaBlockAlias("calcite_bricks", "polished_calcite_bricks");
+        registerVanillaBlockAlias("calcite_bricks_stairs", "polished_calcite_brick_stairs");
+        registerVanillaBlockAlias("calcite_bricks_slab", "polished_calcite_brick_slab");
+        registerVanillaBlockAlias("calcite_bricks_wall", "polished_calcite_brick_wall");
+    }
+
+    private static void registerVanillaBlockAlias(String oldPath, String vanillaPath) {
+        Identifier oldId = VerseCraft.id(oldPath);
+        Identifier vanillaId = Identifier.withDefaultNamespace(vanillaPath);
+        BuiltInRegistries.BLOCK.addAlias(oldId, vanillaId);
+        BuiltInRegistries.ITEM.addAlias(oldId, vanillaId);
     }
 }

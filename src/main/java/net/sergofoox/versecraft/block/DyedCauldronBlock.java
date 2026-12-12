@@ -110,7 +110,9 @@ public class DyedCauldronBlock extends AbstractCauldronBlock implements EntityBl
                 itemStack.set(DataComponents.DYED_COLOR, new DyedItemColor(color));
                 player.awardStat(Stats.ITEM_USED.get(itemStack.getItem()));
                 level.playSound(null, pos, SoundEvents.GENERIC_SPLASH, SoundSource.BLOCKS, 0.35f, 1.0f);
-                lowerFillLevel(state, level, pos);
+                if (!player.hasInfiniteMaterials()) {
+                    lowerFillLevel(state, level, pos);
+                }
             }
             return InteractionResult.SUCCESS;
         }
@@ -129,7 +131,7 @@ public class DyedCauldronBlock extends AbstractCauldronBlock implements EntityBl
                 ItemStack bottle = PotionContents.createItemStack(Items.POTION, Potions.WATER);
                 player.setItemInHand(hand, ItemUtils.createFilledResult(itemStack, player, bottle, false));
                 level.playSound(null, pos, SoundEvents.GENERIC_SPLASH, SoundSource.BLOCKS, 0.35f, 1.0f);
-                
+
                 int current = state.getValue(LEVEL);
                 int color = DyedCauldronBlockEntity.DEFAULT_WATER_COLOR;
                 if (level.getBlockEntity(pos) instanceof DyedCauldronBlockEntity be) {

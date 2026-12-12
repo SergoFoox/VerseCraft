@@ -206,8 +206,6 @@ public class RegisterBlocks {
 
     //Jungle Mosaic
 
-    public static final Block CHISELED_JUNGLE_MOSAIC = null;
-
     public static final Block JUNGLE_MOSAIC = register("jungle_mosaic",
             properties -> new Block(properties.strength(2f,3f)
                     .sound(SoundType.WOOD)));
@@ -278,7 +276,7 @@ public class RegisterBlocks {
                     .sound(SoundType.WOOD)));
 
     public static final Block POPLAR_MOSAIC_STAIRS = register("poplar_mosaic_stairs",
-            properties -> new StairBlock(RegisterBlocks.PALE_OAK_MOSAIC.defaultBlockState(),
+            properties -> new StairBlock(RegisterBlocks.POPLAR_MOSAIC.defaultBlockState(),
                     properties.strength(2f,3f).sound(SoundType.WOOD)));
 
     public static final Block POPLAR_MOSAIC_SLAB = register("poplar_mosaic_slab",

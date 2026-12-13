@@ -1,12 +1,15 @@
 package net.sergofoox.versecraft.entity.ai;
 
-import net.minecraft.sounds.SoundEvents;
-import net.minecraft.world.entity.EquipmentSlot;
+import net.minecraft.core.BlockPos;
 import net.minecraft.world.entity.ai.goal.Goal;
 import net.minecraft.world.entity.item.ItemEntity;
-import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.level.Level;
+import net.minecraft.world.level.pathfinder.Node;
+import net.minecraft.world.level.pathfinder.Path;
 import net.minecraft.world.phys.AABB;
+import net.minecraft.world.phys.Vec3;
 import net.sergofoox.versecraft.entity.TuffGolem;
+import org.jetbrains.annotations.Nullable;
 
 import java.util.ArrayList;
 import java.util.Comparator;
@@ -17,15 +20,36 @@ import java.util.Map;
 
 public class TuffGolemSearchItemGoal extends Goal {
 
+    private static final int REPATH_INTERVAL_TICKS = 6;
+    private static final int STUCK_NO_PROGRESS_TICKS = 20;
+    private static final int NO_PROGRESS_TIMEOUT_TICKS = 50;
+    private static final int MAX_CHASE_TICKS = 240;
+    private static final int IGNORE_UNREACHABLE_TICKS = 80;
+    private static final int IGNORE_STUCK_TICKS = 100;
+
     private final TuffGolem golem;
     private final double speedModifier;
+    @Nullable
     private ItemEntity targetItem;
+    @Nullable
+    private Path initialPath;
     private int repathCooldown;
+    private double bestDistSq;
+    private int ticksWithoutProgress;
+    private int totalActiveTicks;
+    private boolean wasAirborne;
+    @Nullable
+    private Vec3 lastPathedItemPos;
 
     public TuffGolemSearchItemGoal(TuffGolem golem, double speedModifier) {
         this.golem = golem;
         this.speedModifier = speedModifier;
         this.setFlags(EnumSet.of(Flag.MOVE, Flag.LOOK));
+    }
+
+    @Override
+    public boolean requiresUpdateEveryTick() {
+        return true;
     }
 
     @Override
@@ -38,7 +62,7 @@ public class TuffGolemSearchItemGoal extends Goal {
         List<ItemEntity> items = this.golem.level().getEntitiesOfClass(
                 ItemEntity.class,
                 searchBox,
-                item -> item.isAlive() && !item.getItem().isEmpty()
+                item -> item.isAlive() && !item.isRemoved() && !item.getItem().isEmpty() && !this.golem.isItemIgnored(item)
         );
 
         if (items.isEmpty()) {
@@ -48,7 +72,7 @@ public class TuffGolemSearchItemGoal extends Goal {
         List<TuffGolem> otherGolems = this.golem.level().getEntitiesOfClass(
                 TuffGolem.class,
                 searchBox,
-                other -> other != this.golem && other.isAlive() && other.getTargetedItem() != null
+                other -> other != this.golem && other.isAlive() && !other.isBusyWithAnim() && other.getTargetedItem() != null
         );
 
         Map<ItemEntity, Integer> claimCounts = new HashMap<>();
@@ -71,19 +95,41 @@ public class TuffGolemSearchItemGoal extends Goal {
             }
         }
 
-        ItemEntity chosen;
-        if (!unclaimedItems.isEmpty()) {
-            unclaimedItems.sort(Comparator.comparingDouble(this.golem::distanceToSqr));
-            chosen = unclaimedItems.get(0);
-        } else if (!partiallyClaimedItems.isEmpty()) {
-            partiallyClaimedItems.sort(Comparator.comparingDouble(this.golem::distanceToSqr));
-            chosen = partiallyClaimedItems.get(0);
-        } else {
-            return false;
+        unclaimedItems.sort(Comparator.comparingDouble(this.golem::distanceToSqr));
+        partiallyClaimedItems.sort(Comparator.comparingDouble(this.golem::distanceToSqr));
+
+        List<ItemEntity> candidates = new ArrayList<>(unclaimedItems.size() + partiallyClaimedItems.size());
+        candidates.addAll(unclaimedItems);
+        candidates.addAll(partiallyClaimedItems);
+
+        boolean canPathNow = this.golem.onGround() || this.golem.isInLiquid() || this.golem.isPassenger();
+
+        for (ItemEntity candidate : candidates) {
+            if (this.golem.isWithinPickupReach(candidate)) {
+                this.targetItem = candidate;
+                this.initialPath = null;
+                return true;
+            }
+
+            if (!canPathNow || !candidate.onGround()) {
+                // Start chasing immediately when thrown in midair or while the golem is mid-step;
+                // never blacklist an item before both have settled on the ground.
+                this.targetItem = candidate;
+                this.initialPath = canPathNow ? this.golem.getNavigation().createPath(getLandingPos(candidate), 0) : null;
+                return true;
+            }
+
+            Path path = this.golem.getNavigation().createPath(candidate, 0);
+            if (isPathAcceptable(path, candidate)) {
+                this.targetItem = candidate;
+                this.initialPath = path;
+                return true;
+            } else {
+                this.golem.ignoreItem(candidate, IGNORE_UNREACHABLE_TICKS);
+            }
         }
 
-        this.targetItem = chosen;
-        return true;
+        return false;
     }
 
     @Override
@@ -93,7 +139,9 @@ public class TuffGolemSearchItemGoal extends Goal {
                 && !this.golem.isBusyWithAnim()
                 && this.targetItem != null
                 && this.targetItem.isAlive()
+                && !this.targetItem.isRemoved()
                 && !this.targetItem.getItem().isEmpty()
+                && !this.golem.isItemIgnored(this.targetItem)
                 && this.golem.getMainHandItem().isEmpty();
     }
 
@@ -102,8 +150,23 @@ public class TuffGolemSearchItemGoal extends Goal {
         this.golem.setTargetedItem(this.targetItem);
         this.golem.setTargetingItem(true);
         this.repathCooldown = 0;
+        this.ticksWithoutProgress = 0;
+        this.totalActiveTicks = 0;
+        this.wasAirborne = this.targetItem != null && !this.targetItem.onGround();
+        this.bestDistSq = this.targetItem != null ? this.golem.distanceToSqr(this.targetItem) : Double.MAX_VALUE;
+        this.lastPathedItemPos = this.targetItem != null ? this.targetItem.position() : null;
+
         if (this.targetItem != null) {
-            this.golem.getNavigation().moveTo(this.targetItem, this.speedModifier);
+            this.golem.getLookControl().setLookAt(this.targetItem, 30.0F, 30.0F);
+            if (this.initialPath != null) {
+                this.golem.getNavigation().moveTo(this.initialPath, this.speedModifier);
+                this.initialPath = null;
+                this.repathCooldown = REPATH_INTERVAL_TICKS;
+            } else if (this.golem.onGround() || this.golem.isInLiquid()) {
+                BlockPos dest = this.targetItem.onGround() ? this.targetItem.blockPosition() : getLandingPos(this.targetItem);
+                this.golem.getNavigation().moveTo(dest.getX() + 0.5D, dest.getY(), dest.getZ() + 0.5D, 0, this.speedModifier);
+                this.repathCooldown = REPATH_INTERVAL_TICKS;
+            }
         }
     }
 
@@ -112,36 +175,147 @@ public class TuffGolemSearchItemGoal extends Goal {
         this.golem.setTargetedItem(null);
         this.golem.setTargetingItem(false);
         this.targetItem = null;
+        this.initialPath = null;
+        this.lastPathedItemPos = null;
+        this.wasAirborne = false;
         this.golem.getNavigation().stop();
     }
 
     @Override
     public void tick() {
-        if (!this.golem.isAlive() || this.golem.isDeadOrDying() || this.targetItem == null || !this.targetItem.isAlive() || this.targetItem.getItem().isEmpty()) {
-            this.stop();
+        if (!this.golem.isAlive() || this.golem.isDeadOrDying()
+                || this.targetItem == null || !this.targetItem.isAlive() || this.targetItem.isRemoved()
+                || this.targetItem.getItem().isEmpty() || !this.golem.getMainHandItem().isEmpty()) {
+            this.targetItem = null;
             return;
         }
 
         this.golem.getLookControl().setLookAt(this.targetItem, 30.0F, 30.0F);
 
-        double distSq = this.golem.distanceToSqr(this.targetItem);
-
-        if (distSq <= 3.25D || this.golem.getBoundingBox().inflate(0.8D, 0.5D, 0.8D).intersects(this.targetItem.getBoundingBox())) {
-            ItemStack singleItem = this.targetItem.getItem().split(1);
-            this.golem.setItemSlot(EquipmentSlot.MAINHAND, singleItem);
-            if (this.targetItem.getItem().isEmpty()) {
-                this.targetItem.discard();
-            }
-            this.golem.playSound(SoundEvents.ITEM_PICKUP, 0.5F, 1.0F);
-            this.stop();
+        if (this.golem.tryPickUpItemEntity(this.targetItem)) {
+            this.targetItem = null;
             return;
         }
 
-        if (this.repathCooldown > 0) {
+        boolean itemAirborne = !this.targetItem.onGround();
+        boolean justLanded = this.wasAirborne && !itemAirborne;
+        this.wasAirborne = itemAirborne;
+
+        double distSq = this.golem.distanceToSqr(this.targetItem);
+        if (itemAirborne) {
+            // Don't penalize progress while the thrown item is still flying through the air
+            this.bestDistSq = distSq;
+            this.ticksWithoutProgress = 0;
+        } else {
+            this.totalActiveTicks++;
+            if (distSq < this.bestDistSq - 0.04D) {
+                this.bestDistSq = distSq;
+                this.ticksWithoutProgress = 0;
+            } else {
+                this.ticksWithoutProgress++;
+            }
+        }
+
+        boolean itemMoved = justLanded || (this.lastPathedItemPos != null
+                && this.targetItem.position().distanceToSqr(this.lastPathedItemPos) > 0.64D);
+        if (itemMoved) {
+            this.bestDistSq = distSq;
+            this.ticksWithoutProgress = 0;
+        }
+
+        boolean stuck = !itemAirborne && ((this.golem.getNavigation().isStuck() && this.ticksWithoutProgress >= STUCK_NO_PROGRESS_TICKS)
+                || this.ticksWithoutProgress >= NO_PROGRESS_TIMEOUT_TICKS
+                || this.totalActiveTicks >= MAX_CHASE_TICKS);
+        if (stuck) {
+            this.golem.ignoreItem(this.targetItem, IGNORE_STUCK_TICKS);
+            this.targetItem = null;
+            return;
+        }
+
+        double dx = this.targetItem.getX() - this.golem.getX();
+        double dz = this.targetItem.getZ() - this.golem.getZ();
+        double horizDistSq = dx * dx + dz * dz;
+        double dy = Math.abs(this.targetItem.getY() - this.golem.getY());
+
+        Path currentPath = this.golem.getNavigation().getPath();
+        boolean pathFinishedOrShort = this.golem.getNavigation().isDone()
+                || currentPath == null
+                || (currentPath.canReach() && (currentPath.getNodeCount() - currentPath.getNextNodeIndex()) <= 2);
+
+        if (horizDistSq <= 1.0D && dy <= 0.6D
+                && !this.golem.horizontalCollision
+                && this.golem.hasDirectClearanceTo(this.targetItem.getX(), this.targetItem.getY(), this.targetItem.getZ())
+                && pathFinishedOrShort) {
+            this.golem.getNavigation().stop();
+            this.golem.getMoveControl().setWantedPosition(
+                    this.targetItem.getX(),
+                    this.targetItem.getY(),
+                    this.targetItem.getZ(),
+                    this.speedModifier
+            );
+        } else if (this.repathCooldown > 0 && !itemMoved && !this.golem.getNavigation().isDone()) {
             this.repathCooldown--;
         } else {
-            this.repathCooldown = 10;
-            this.golem.getNavigation().moveTo(this.targetItem, this.speedModifier);
+            boolean canPathNow = this.golem.onGround() || this.golem.isInLiquid() || this.golem.isPassenger();
+            if (!canPathNow) {
+                return;
+            }
+
+            this.repathCooldown = REPATH_INTERVAL_TICKS;
+            this.lastPathedItemPos = this.targetItem.position();
+
+            if (itemAirborne) {
+                BlockPos landingPos = getLandingPos(this.targetItem);
+                Path path = this.golem.getNavigation().createPath(landingPos, 0);
+                if (path != null) {
+                    this.golem.getNavigation().moveTo(path, this.speedModifier);
+                } else {
+                    this.golem.getMoveControl().setWantedPosition(
+                            this.targetItem.getX(),
+                            landingPos.getY(),
+                            this.targetItem.getZ(),
+                            this.speedModifier
+                    );
+                }
+            } else {
+                Path path = this.golem.getNavigation().createPath(this.targetItem, 0);
+                if (!isPathAcceptable(path, this.targetItem)) {
+                    this.golem.ignoreItem(this.targetItem, IGNORE_UNREACHABLE_TICKS);
+                    this.targetItem = null;
+                    return;
+                }
+                this.golem.getNavigation().moveTo(path, this.speedModifier);
+            }
         }
+    }
+
+    private static BlockPos getLandingPos(ItemEntity item) {
+        Level level = item.level();
+        BlockPos pos = item.blockPosition();
+        for (int i = 0; i < 6; i++) {
+            BlockPos below = pos.below();
+            if (!level.getBlockState(below).getCollisionShape(level, below).isEmpty()) {
+                return pos;
+            }
+            pos = below;
+        }
+        return item.blockPosition();
+    }
+
+    private static boolean isPathAcceptable(@Nullable Path path, ItemEntity item) {
+        if (path == null) {
+            return false;
+        }
+        if (path.canReach()) {
+            return true;
+        }
+        Node endNode = path.getEndNode();
+        if (endNode == null) {
+            return false;
+        }
+        double dx = (endNode.x + 0.5D) - item.getX();
+        double dz = (endNode.z + 0.5D) - item.getZ();
+        double dy = Math.abs(endNode.y - item.getY());
+        return (dx * dx + dz * dz) <= 2.25D && dy <= 1.2D;
     }
 }

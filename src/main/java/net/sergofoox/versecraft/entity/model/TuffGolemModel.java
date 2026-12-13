@@ -88,8 +88,10 @@ public class TuffGolemModel extends EntityModel<TuffGolemRenderState> implements
         } else if (state.sleepOverAnimationState.isStarted()) {
             this.sleepOverAnimation.apply(state.sleepOverAnimationState, state.ageInTicks);
         } else {
-            this.walkingAnimation.applyWalk(state.walkAnimationPos, state.walkAnimationSpeed, 2.5F, 2.5F);
-            this.idleAnimation.apply(state.idleAnimationState, state.ageInTicks);
+            this.walkingAnimation.applyWalk(state.walkAnimationPos, state.walkAnimationSpeed, 4.2F, 4.5F);
+            if (state.walkAnimationSpeed <= 0.02F) {
+                this.idleAnimation.apply(state.idleAnimationState, state.ageInTicks);
+            }
         }
 
         boolean hasRightItem = !state.rightHandItemState.isEmpty() || !state.rightHandItemStack.isEmpty();

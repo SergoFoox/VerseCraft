@@ -51,12 +51,12 @@ public class TuffGolemRenderer extends MobRenderer<TuffGolem, TuffGolemRenderSta
 
         state.color = entity.getColor();
 
-        if (entity.isBusyWithAnim()) {
+        if (entity.isBusyWithAnim() && !entity.isSleepingAnim()) {
             Direction facing = entity.getOriginFacing();
             if (facing != null) {
                 float targetYaw = facing.toYRot();
                 state.bodyRot = targetYaw;
-                state.yRot = targetYaw;
+                state.yRot = 0.0F;
             }
         }
 

@@ -51,7 +51,7 @@ public class RegisterEntityTypes {
             builder -> builder
                     .defaultAttributes(TuffGolem::createAttributes)
                     .spawnPlacement(SpawnPlacementTypes.ON_GROUND, Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, Mob::checkMobSpawnRules),
-            0.6F, 0.9F, 0.7F, 0.8F, 10
+            0.78F, 1.25F, 0.94F, 1.25F, 10
     );
 
     private static EntityType<Boat> registerBoat(String name, Supplier<Item> dropItem) {
